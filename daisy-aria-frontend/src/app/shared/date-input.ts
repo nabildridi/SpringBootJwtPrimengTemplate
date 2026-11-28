@@ -9,7 +9,12 @@ import {
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { v4 as uuidv4 } from 'uuid';
-import { type CalendarDate } from '@internationalized/date';
+import {
+  type CalendarDate,
+  getLocalTimeZone,
+  fromDate,
+  toCalendarDate,
+} from '@internationalized/date';
 import {
   ForCalendar,
   ForCalendarCell,
@@ -46,15 +51,22 @@ import { provideInternationalizedDateAdapter } from 'forty-cdk/internationalized
   ],
   providers: [...provideInternationalizedDateAdapter()],
   template: `
-    <div forDatePicker #picker="forDatePicker" [(value)]="date" placeholder="Pick a date">
-      <div forDatePickerTrigger class="w-full h-16">
+    <div forDatePicker #picker="forDatePicker" (valueChange)="OnPick($event)" [(value)]="date">
+      <div forDatePickerTrigger class="relative w-full">
+        <span class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
+          <i [class]="'bx bx-' + icon()"></i>
+        </span>
+
         <span
           forDatePickerValue
-          class="date-picker-value"
           [id]="inputId"
           [ariaInvalid]="invalid()"
-        ></span>
-        <i class="bx bx-chevron-down"></i>
+          class="peer block h-14 w-full appearance-none rounded-md border border-base-200 bg-base-100
+             px-3 ps-11 pe-11 pb-2.5 pt-6 text-sm 
+             focus:border-primary focus:outline-none focus:ring-0 hover:border-primary
+             "
+        >
+        </span>
 
         <label
           [for]="inputId"
@@ -65,6 +77,13 @@ import { provideInternationalizedDateAdapter } from 'forty-cdk/internationalized
           [class.requ]="required()"
           >{{ label() }}
         </label>
+
+        <span class="cursor-pointer  absolute inset-y-0 end-0 flex items-center pe-3.5 space-x-2">
+          @if (value() != null) {
+            <i class="bx bx-x cursor-pointer" (click)="clear()"></i>
+          }
+          <i class="date-picker-chevron bx bx-chevron-down"></i>
+        </span>
       </div>
 
       @if (picker.open()) {
@@ -72,31 +91,13 @@ import { provideInternationalizedDateAdapter } from 'forty-cdk/internationalized
           <div forCalendar class="date-picker-cal" [(value)]="date">
             <header class="date-picker-head">
               <button forCalendarPrevButton class="date-picker-nav" [ariaLabel]="'Previous month'">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="m15.75 19.5-7.5-7.5 7.5-7.5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
+                <i class="bx bx-chevron-left"></i>
               </button>
               <h2 forCalendarHeading #heading="forCalendarHeading" class="date-picker-title">
                 {{ heading.label() }}
               </h2>
               <button forCalendarNextButton class="date-picker-nav" [ariaLabel]="'Next month'">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="m8.25 4.5 7.5 7.5-7.5 7.5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
+                <i class="bx bx-chevron-right"></i>
               </button>
             </header>
 
@@ -140,9 +141,21 @@ export class DaisyDateInput implements FormValueControl<Date | null>, OnInit {
 
   date = signal<CalendarDate | null>(null);
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    if (this.value() != null) {
+      let zoned = fromDate(this.value()!, getLocalTimeZone());
+      this.date.set(toCalendarDate(zoned));
+    } else {
+      this.date.set(null);
+    }
+  }
 
   clear() {
     this.value.set(null);
+    this.date.set(null);
+  }
+
+  OnPick(event: any) {
+    this.value.set(event.toDate(getLocalTimeZone()));
   }
 }

@@ -19,6 +19,8 @@ import { DaisyStyledLink } from '../../shared/styled-link';
 import { DaisyStyledInfo } from '../../shared/styled-info';
 import { DaisyTristate } from '../../shared/tristate-control';
 import { DaisyDateInput } from '../../shared/date-input';
+import { DaisyLighthouse } from '../../shared/lighthouse-component';
+import { DaisyNumberInput } from '../../shared/number-input';
 
 interface pageData {
   username: string;
@@ -32,6 +34,7 @@ interface pageData {
   tristate: boolean | null;
   colorsButtons: string[];
   makeDate: Date | null;
+  glucose: number | null;
 }
 
 @Component({
@@ -50,6 +53,8 @@ interface pageData {
     DaisyTristate,
     DaisyMultiButtonSelector,
     DaisyDateInput,
+    DaisyLighthouse,
+    DaisyNumberInput,
   ],
   selector: 'app-bobo',
   styleUrl: './bobo.css',
@@ -68,6 +73,7 @@ export class Bobo {
     tristate: null,
     colorsButtons: [],
     makeDate: null,
+    glucose: null,
   });
 
   pageForm = form(this.pageModel, (fieldPath) => {
@@ -81,6 +87,7 @@ export class Bobo {
     required(fieldPath.imagesPicks);
     required(fieldPath.colorsButtons);
     required(fieldPath.makeDate);
+    required(fieldPath.glucose);
   });
 
   countries: any[] = [];

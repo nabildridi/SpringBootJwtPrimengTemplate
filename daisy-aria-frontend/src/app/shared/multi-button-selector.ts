@@ -7,7 +7,7 @@ import { v4 as uuidv4 } from 'uuid';
   selector: 'n-multi-button-selector',
   imports: [FormsModule],
   template: `
-    <fieldset class="fieldset  rounded-box w-full border-2">
+    <fieldset class="fieldset  border-base-300 rounded-box w-full border-2 p-4">
       <legend class="fieldset-legend" [class.requ]="required()">{{ label() }}</legend>
 
       <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-2 p-2">

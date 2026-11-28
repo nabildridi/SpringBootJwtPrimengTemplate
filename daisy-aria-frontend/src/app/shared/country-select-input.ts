@@ -72,7 +72,7 @@ import { v4 as uuidv4 } from 'uuid';
         </label>
 
         <span class="cursor-pointer  absolute inset-y-0 end-0 flex items-center pe-3.5 space-x-2">
-          @if (value()) {
+          @if (value() != null) {
             <i class="bx bx-x cursor-pointer" (click)="clear()"></i>
           }
           <i class="select-chevron bx bx-chevron-down"></i>

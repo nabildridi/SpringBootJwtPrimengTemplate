@@ -131,7 +131,7 @@ export interface ImageCheckboxData {
     }
   `,
   template: `
-    <fieldset class="fieldset  rounded-box w-full border-2">
+    <fieldset class="fieldset  border-base-300 rounded-box w-full border-2 p-4">
       <legend class="fieldset-legend" [class.requ]="required()">{{ label() }}</legend>
       <div class="checkbox-group">
         @for (item of sourceList(); track $index) {

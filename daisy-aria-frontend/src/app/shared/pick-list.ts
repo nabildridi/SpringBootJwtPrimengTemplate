@@ -14,7 +14,7 @@ import {
   selector: 'n-pick-list',
   imports: [ForDropList, ForDraggable, ForDragHandle, ForDragPlaceholder],
   template: `
-    <fieldset class="fieldset  rounded-box w-full border-2 p-2">
+    <fieldset class="fieldset  border-base-300 rounded-box w-full border-2 p-4">
       <legend class="fieldset-legend" [class.requ]="required()">{{ label() }}</legend>
 
       <div class="flex w-full">
