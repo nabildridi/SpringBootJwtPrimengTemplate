@@ -21,6 +21,7 @@ import { DaisyTristate } from '../../shared/tristate-control';
 import { DaisyDateInput } from '../../shared/date-input';
 import { DaisyLighthouse } from '../../shared/lighthouse-component';
 import { DaisyNumberInput } from '../../shared/number-input';
+import { DaisyCollapse } from '../../shared/styled-collapse';
 
 interface pageData {
   username: string;
@@ -55,6 +56,7 @@ interface pageData {
     DaisyDateInput,
     DaisyLighthouse,
     DaisyNumberInput,
+    DaisyCollapse,
   ],
   selector: 'app-bobo',
   styleUrl: './bobo.css',
@@ -72,7 +74,7 @@ export class Bobo {
     imagesPicks: ['val1', 'val2'],
     tristate: null,
     colorsButtons: [],
-    makeDate: null,
+    makeDate: new Date('2022-03-25'),
     glucose: null,
   });
 

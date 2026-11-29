@@ -74,8 +74,6 @@
 
 .date-picker-cell[aria-disabled] {
   color: var(--ex-muted, #585d66);
-  opacity: 0.4;
-  cursor: not-allowed;
   @apply opacity-40 cursor-not-allowed line-through;
 }
 

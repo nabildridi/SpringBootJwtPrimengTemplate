@@ -23,10 +23,10 @@ import { AppTopbar } from './app.topbar';
           <!-- Navigation Links -->
           <ul class="menu w-full grow">
             @for (item of menuItems; track $index) {
-              <li class="py-2">
+              <li class="py-2 w-full content-center">
                 <button
                   [routerLink]="item.routerLink"
-                  class="btn btn-accent justify-start is-drawer-close:hidden"
+                  class="btn btn-accent justify-start btn-wide w-full is-drawer-close:hidden"
                   routerLinkActive
                   #rla="routerLinkActive"
                   [class]="rla.isActive ? 'btn-active' : 'btn-soft'"
@@ -35,15 +35,20 @@ import { AppTopbar } from './app.topbar';
                   {{ item.label }}
                 </button>
 
-                <button
-                  class="btn btn-square btn-accent  is-drawer-open:hidden"
-                  [routerLink]="item.routerLink"
-                  routerLinkActive
-                  #rla="routerLinkActive"
-                  [class]="rla.isActive ? 'btn-active' : 'btn-ghost'"
+                <div
+                  class="tooltip tooltip-right is-drawer-open:hidden"
+                  [attr.data-tip]="item.label"
                 >
-                  <i [class]="'bx bx-' + item.icon"></i>
-                </button>
+                  <button
+                    class="btn btn-square btn-accent"
+                    [routerLink]="item.routerLink"
+                    routerLinkActive
+                    #rla="routerLinkActive"
+                    [class]="rla.isActive ? 'btn-active' : 'btn-ghost'"
+                  >
+                    <i [class]="'bx bx-' + item.icon"></i>
+                  </button>
+                </div>
               </li>
             }
           </ul>

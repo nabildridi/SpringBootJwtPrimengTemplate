@@ -21,7 +21,7 @@ import { AppTopbar } from './app.topbar';
           <div class="h-12"></div>
           <!-- Sidebar content here -->
           <!-- Navigation Links -->
-          <ul class="menu w-full grow">
+          <ul class="menu w-full grow content-center">
             @for (item of menuItems; track $index) {
               <li class="py-2">
                 <button
@@ -35,15 +35,20 @@ import { AppTopbar } from './app.topbar';
                   {{ item.label }}
                 </button>
 
-                <button
-                  class="btn btn-square btn-accent  is-drawer-open:hidden"
-                  [routerLink]="item.routerLink"
-                  routerLinkActive
-                  #rla="routerLinkActive"
-                  [class]="rla.isActive ? 'btn-active' : 'btn-ghost'"
+                <div
+                  class="tooltip tooltip-right is-drawer-open:hidden"
+                  [attr.data-tip]="item.label"
                 >
-                  <i [class]="'bx bx-' + item.icon"></i>
-                </button>
+                  <button
+                    class="btn btn-square btn-accent"
+                    [routerLink]="item.routerLink"
+                    routerLinkActive
+                    #rla="routerLinkActive"
+                    [class]="rla.isActive ? 'btn-active' : 'btn-ghost'"
+                  >
+                    <i [class]="'bx bx-' + item.icon"></i>
+                  </button>
+                </div>
               </li>
             }
           </ul>

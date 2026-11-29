@@ -65,7 +65,7 @@ import {
       </div>
 
       @if (card.open()) {
-        <div forHoverCardContent class="card w-96 bg-base-100 shadow-sm">
+        <div forHoverCardContent class="card w-96 border-2 border-accent bg-base-100 shadow-sm">
           <div class="card-body">
             <h2 class="card-title">Générer</h2>
             <div class="indicator w-full">
@@ -92,8 +92,8 @@ import {
     .hovercard-arrow {
       width: 11px;
       height: 11px;
-      border-top: 1px solid var(--ex-border, #e5e0d6);
-      border-left: 1px solid var(--ex-border, #e5e0d6);
+      border-top: 1px solid var(--color-accent);
+      border-left: 1px solid var(--color-accent);
       --for-floating-arrow-offset: -6px;
     }
 

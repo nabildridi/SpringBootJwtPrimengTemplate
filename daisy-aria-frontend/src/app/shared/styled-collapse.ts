@@ -4,17 +4,19 @@ import { Component, input } from '@angular/core';
   selector: 'n-collapse',
   imports: [],
   template: `
-    <div class="collapse collapse-arrow bg-base-100 border border-base-300 shadow-lg">
+    <div class="collapse collapse-arrow bg-base-100">
       <input type="checkbox" checked="checked" />
-      <div class="collapse-title font-semibold after:start-5 after:end-auto pe-4 ps-12">
+      <div class="collapse-title bg-primary font-semibold after:start-5 after:end-auto pe-4 ps-12">
         {{ title() }}
       </div>
-      <div class="collapse-content text-sm">
-        <ng-content />
+      <div class="collapse-content">
+        <div class=" space-y-8  mt-2   shadow-lg">
+          <ng-content />
+        </div>
       </div>
     </div>
   `,
 })
 export class DaisyCollapse {
-  title = input<string>('');
+  title = input.required<string>();
 }

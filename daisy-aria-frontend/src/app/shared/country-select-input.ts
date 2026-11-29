@@ -43,7 +43,7 @@ import { v4 as uuidv4 } from 'uuid';
       [compareWith]="byCode"
       [itemToFormValue]="toCode"
     >
-      <div forSelectTrigger class="relative w-full">
+      <div forSelectTrigger class="relative w-full ">
         <span class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
           @if (value()) {
             <i [class]="'fi fi-' + value()"></i>
@@ -53,7 +53,8 @@ import { v4 as uuidv4 } from 'uuid';
         <span
           forSelectValue
           [id]="inputId"
-          class="peer block h-14 w-full appearance-none rounded-md border border-base-200 bg-base-100
+          class="peer block h-14 w-full appearance-none rounded-md border border-base-200 
+              bg-base-100 dark:bg-base-300
              px-3 ps-11 pe-11 pb-2.5 pt-6 text-sm 
              focus:border-primary focus:outline-none focus:ring-0 hover:border-primary
              "

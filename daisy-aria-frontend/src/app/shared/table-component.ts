@@ -103,20 +103,33 @@ import {
             @for (item of data(); track $index) {
               <div forTableRow class="tbl-row">
                 @for (column of columns(); track $index) {
-                  <div forTableCell [name]="column.id" class="tbl-cell">{{ item[column.id] }}</div>
+                  <div forTableCell [name]="column.id" class="tbl-cell flex items-center">
+                    {{ item[column.id] }}
+                  </div>
                 }
                 @if (actions() != null && actions()!.length > 0) {
                   <div forTableCell name="actions" class="tbl-cell space-x-2 flex-row flex-wrap">
-                    @for (action of actions(); track $index) {
-                      <button
-                        type="button"
-                        [class]="'daisy-btn btn-sm ' + action.severity"
-                        (click)="sendAction(action.id, item)"
+                    <details class="dropdown">
+                      <summary class="daisy-btn btn-success m-1">
+                        Actions <i class="bx bx-caret-down"></i>
+                      </summary>
+                      <ul
+                        class="menu dropdown-content bg-base-300 rounded-box z-1 space-y-2 p-2 shadow-sm"
                       >
-                        <i [class]="'bx bx-' + action.icon"></i>
-                        {{ action.label }}
-                      </button>
-                    }
+                        @for (action of actions(); track $index) {
+                          <li>
+                            <button
+                              type="button"
+                              [class]="'daisy-btn btn-sm ' + action.severity"
+                              (click)="sendAction(action.id, item)"
+                            >
+                              <i [class]="'bx bx-' + action.icon"></i>
+                              {{ action.label }}
+                            </button>
+                          </li>
+                        }
+                      </ul>
+                    </details>
                   </div>
                 }
               </div>
