@@ -45,11 +45,11 @@ import {
       </label>
 
       <span class="cursor-pointer absolute inset-y-0 end-0 flex items-center pe-3.5 space-x-2">
-        <button forNumberInputDecrement type="button" class="btn btn-primary">-</button>
-        <button forNumberInputIncrement type="button" class="btn btn-primary">+</button>
         @if (value() != null) {
           <i class="bx bx-x cursor-pointer" (click)="clear()"></i>
         }
+        <button forNumberInputDecrement type="button" class="btn btn-primary">-</button>
+        <button forNumberInputIncrement type="button" class="btn btn-primary">+</button>
       </span>
     </div>
   `,

@@ -25,6 +25,7 @@ import { DaisyCollapse } from '../../shared/styled-collapse';
 import { HttpTopics } from '../../enums/http-topics';
 import { AppHttpService } from '../../services/http/app-http.service';
 import { CalendarDate } from '@internationalized/date';
+import { today, getLocalTimeZone } from '@internationalized/date';
 
 interface pageData {
   username: string;
@@ -77,7 +78,7 @@ export class Bobo {
     imagesPicks: ['val1', 'val2'],
     tristate: null,
     colorsButtons: [],
-    makeDate: null,
+    makeDate: today(getLocalTimeZone()),
     glucose: null,
   });
 
