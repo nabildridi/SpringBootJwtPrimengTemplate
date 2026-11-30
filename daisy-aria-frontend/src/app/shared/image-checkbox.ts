@@ -12,7 +12,10 @@ export interface ImageCheckboxData {
   selector: 'n-image-checkox',
   imports: [],
   template: `
-    <fieldset class="fieldset  border-base-300 rounded-box w-full border-2 p-4">
+    <fieldset
+      class="fieldset  border-base-300 rounded-box w-full border-2 p-4"
+      [ariaInvalid]="invalid()"
+    >
       <legend class="fieldset-legend" [class.requ]="required()">{{ label() }}</legend>
       <div class="flex flex-row flex-wrap space-x-4">
         @for (item of sourceList(); track $index) {

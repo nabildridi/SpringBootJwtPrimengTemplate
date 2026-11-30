@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ToastService } from '../../services/toast/toast.service';
-import { form, required, FormField } from '@angular/forms/signals';
+import { form, required, FormField, minLength } from '@angular/forms/signals';
 import { FormsModule } from '@angular/forms';
 import { DaisyTextInput } from '../../shared/text-input';
 import { DaisyPasswordInput } from '../../shared/password-input';

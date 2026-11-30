@@ -30,7 +30,7 @@
 }
 
 [aria-invalid='true'] {
-  @apply text-error border-2 border-error;
+  @apply border-2 border-error;
 }
 
 @utility requ {
