@@ -51,7 +51,7 @@ import { provideInternationalizedDateAdapter } from 'forty-cdk/internationalized
   ],
   providers: [...provideInternationalizedDateAdapter()],
   template: `
-    <div forDatePicker #picker="forDatePicker" (valueChange)="OnPick($event)" [(value)]="date">
+    <div forDatePicker #picker="forDatePicker" (valueChange)="OnPick($event)" [value]="value()">
       <div forDatePickerTrigger class="relative w-full">
         <span class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
           <i [class]="'bx bx-' + icon()"></i>
@@ -88,7 +88,7 @@ import { provideInternationalizedDateAdapter } from 'forty-cdk/internationalized
 
       @if (picker.open()) {
         <div forDatePickerContent class="date-picker-popover" animate.enter="date-picker-pop-in">
-          <div forCalendar class="date-picker-cal" [(value)]="date">
+          <div forCalendar class="date-picker-cal" [value]="value()">
             <header class="date-picker-head">
               <button forCalendarPrevButton class="date-picker-nav" [ariaLabel]="'Previous month'">
                 <i class="bx bx-chevron-left"></i>
@@ -129,8 +129,8 @@ import { provideInternationalizedDateAdapter } from 'forty-cdk/internationalized
     </div>
   `,
 })
-export class DaisyDateInput implements FormValueControl<Date | null>, OnInit {
-  value = model<Date | null>(null);
+export class DaisyDateInput implements FormValueControl<CalendarDate | null>, OnInit {
+  value = model<CalendarDate | null>(null);
   label = input<string>('');
   invalid = input<boolean>(false);
   required = input<boolean>(false);
@@ -139,23 +139,13 @@ export class DaisyDateInput implements FormValueControl<Date | null>, OnInit {
 
   inputId: string = uuidv4();
 
-  date = signal<CalendarDate | null>(null);
-
-  ngOnInit(): void {
-    if (this.value() != null) {
-      let zoned = fromDate(this.value()!, getLocalTimeZone());
-      this.date.set(toCalendarDate(zoned));
-    } else {
-      this.date.set(null);
-    }
-  }
+  ngOnInit(): void {}
 
   clear() {
     this.value.set(null);
-    this.date.set(null);
   }
 
-  OnPick(event: any) {
-    this.value.set(event.toDate(getLocalTimeZone()));
+  OnPick(event: CalendarDate) {
+    this.value.set(event);
   }
 }

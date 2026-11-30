@@ -22,6 +22,9 @@ import { DaisyDateInput } from '../../shared/date-input';
 import { DaisyLighthouse } from '../../shared/lighthouse-component';
 import { DaisyNumberInput } from '../../shared/number-input';
 import { DaisyCollapse } from '../../shared/styled-collapse';
+import { HttpTopics } from '../../enums/http-topics';
+import { AppHttpService } from '../../services/http/app-http.service';
+import { CalendarDate } from '@internationalized/date';
 
 interface pageData {
   username: string;
@@ -34,7 +37,7 @@ interface pageData {
   imagesPicks: string[] | null;
   tristate: boolean | null;
   colorsButtons: string[];
-  makeDate: Date | null;
+  makeDate: CalendarDate | null;
   glucose: number | null;
 }
 
@@ -74,7 +77,7 @@ export class Bobo {
     imagesPicks: ['val1', 'val2'],
     tristate: null,
     colorsButtons: [],
-    makeDate: new Date('2022-03-25'),
+    makeDate: null,
     glucose: null,
   });
 
@@ -105,6 +108,7 @@ export class Bobo {
     private toastService: ToastService,
     private confirmService: ConfirmService,
     private forDialogManager: ForDialogManager,
+    private appHttpService: AppHttpService,
   ) {
     this.countries = environment.countries;
   }
@@ -117,6 +121,15 @@ export class Bobo {
     event.preventDefault();
     const payload = this.pageModel();
     console.log(payload);
+
+    this.appHttpService
+      .topic(HttpTopics.Users)
+      .add('testDate')
+      .post(payload)
+      .subscribe({
+        next: (json: any) => {},
+        error: (e) => {},
+      });
   }
 
   openConfirm() {
