@@ -1,30 +1,58 @@
-import { Component, effect, OnInit, signal } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import {
+  AfterViewInit,
+  Component,
+  effect,
+  OnInit,
+  signal,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SignalsService } from './services/signals/signals.service';
 import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
 import { LayoutService } from './services/layout/layout.service';
-import { ForToastViewport } from 'forty-cdk/toast';
+import {
+  ForToastClose,
+  ForToastDescription,
+  ForToastTemplateContext,
+  ForToastTitle,
+  ForToastViewport,
+} from 'forty-cdk/toast';
+import { ToastService } from './services/toast/toast.service';
 
 @Component({
-  imports: [RouterOutlet, CommonModule, NgxSpinnerModule, ForToastViewport],
+  imports: [
+    RouterOutlet,
+    CommonModule,
+    NgxSpinnerModule,
+    ForToastViewport,
+    ForToastTitle,
+    ForToastDescription,
+    ForToastClose,
+  ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App implements OnInit {
+export class App implements OnInit, AfterViewInit {
+  @ViewChild('toastTpl') toastTpl!: TemplateRef<ForToastTemplateContext<any>>;
+
   uiBlocked = signal<boolean>(false);
 
   constructor(
     private signalsService: SignalsService,
     private ngxSpinnerService: NgxSpinnerService,
     private layoutService: LayoutService,
-    private router: Router,
+    private toastService: ToastService,
   ) {
     layoutService.init();
     effect(() => {
       this.update(this.signalsService.pendingRequests());
     });
+  }
+  ngAfterViewInit(): void {
+    this.toastService.setToastTeample(this.toastTpl);
   }
 
   ngOnInit() {}

@@ -61,11 +61,7 @@ import { LayoutService } from '../services/layout/layout.service';
         <app-topbar></app-topbar>
 
         <!-- The only scrollable area -->
-        <main
-          class="flex-1 overflow-y-auto p-4  bg-secondary data-[state=show]:animate-in 
-          fade-in zoom-in duration-300"
-          [attr.data-state]="layoutService.animate() ? 'show' : null"
-        >
+        <main class="flex-1 overflow-y-auto p-4  bg-secondary">
           <router-outlet />
         </main>
       </div>
@@ -93,5 +89,5 @@ export class AppLayout {
     },
   ];
 
-  constructor(public layoutService: LayoutService) {}
+  constructor() {}
 }

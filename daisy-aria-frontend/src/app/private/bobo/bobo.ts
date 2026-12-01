@@ -114,7 +114,11 @@ export class Bobo {
     this.countries = environment.countries;
   }
 
-  showToast() {
+  showToastError() {
+    this.toastService.showError('all ok');
+  }
+
+  showToastSuccess() {
     this.toastService.showSuccess('all ok');
   }
 

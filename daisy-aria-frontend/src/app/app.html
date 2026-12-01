@@ -15,4 +15,26 @@
   [stackShift]="{ duration: 220, easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)' }"
 />
 
+<ng-template #toastTpl let-toast let-data="data">
+  <div role="alert" [class]="'toast-' + data.variant">
+    @if (data.variant == 'info') {
+      <i class="bx bx-info-circle"></i>
+    }
+    @if (data.variant == 'success') {
+      <i class="bx bx-check-circle"></i>
+    }
+    @if (data.variant == 'warning') {
+      <i class="bx bx-alert-circle"></i>
+    }
+    @if (data.variant == 'error') {
+      <i class="bx bx-cross-circle"></i>
+    }
+    <div>
+      <h3 forToastTitle class="font-bold">{{ data.title }}</h3>
+      <div forToastDescription class="text-sm">{{ data.message }}</div>
+    </div>
+    <button forToastClose class="btn btn-sm">X</button>
+  </div>
+</ng-template>
+
 <router-outlet />

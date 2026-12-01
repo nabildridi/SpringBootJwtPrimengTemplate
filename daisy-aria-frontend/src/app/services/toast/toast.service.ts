@@ -1,12 +1,12 @@
-import { DestroyRef, inject, Injectable } from '@angular/core';
-import { ForToastManager, type ForToastRef } from 'forty-cdk/toast';
-
-type Variant = 'info' | 'success' | 'warning' | 'error';
+import { DestroyRef, inject, Injectable, TemplateRef } from '@angular/core';
+import { ForToastManager, ForToastTemplateContext, type ForToastRef } from 'forty-cdk/toast';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ToastService {
+  toastTpl!: TemplateRef<ForToastTemplateContext<any>>;
+
   private duration: number = 10000;
 
   readonly #opened = new Set<ForToastRef>();
@@ -19,38 +19,25 @@ export class ToastService {
     });
   }
 
-  protected notify(variant: Variant, title: any, message: any): void {
-    this.#track(
-      this.forToastManager.show({
-        variant: variant,
-        title: title,
-        description: message,
-        duration: this.duration,
-        dismissible: true,
-      }),
-    );
-  }
-
-  #track(ref: ForToastRef): void {
-    this.#opened.add(ref);
-    void ref.closed.then(() => this.#opened.delete(ref));
-  }
-
-  public showMesssage(severity: any, title: any, message: any) {
-    if (severity == 'success') {
-      this.notify('success', title, message);
-    }
-
-    if (severity == 'error') {
-      this.notify('error', title, message);
-    }
+  public setToastTeample(tpl: TemplateRef<ForToastTemplateContext<any>>) {
+    this.toastTpl = tpl;
   }
 
   public showSuccess(message: any) {
-    this.showMesssage('success', 'Success', message);
+    this.showMesssageFromTemplate('success', 'Succès', message);
   }
 
   public showError(message: any) {
-    this.showMesssage('error', 'Error', message);
+    this.showMesssageFromTemplate('error', 'Erreur', message);
+  }
+
+  protected showMesssageFromTemplate(variant: string, title: string, message: string) {
+    //'info' | 'success' | 'warning' | 'error'
+    let dataToSend: any = { title: title, message: message, variant: variant };
+    this.forToastManager.show({
+      template: this.toastTpl,
+      data: dataToSend,
+      duration: this.duration,
+    });
   }
 }
