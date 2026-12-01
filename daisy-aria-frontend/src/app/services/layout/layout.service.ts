@@ -8,6 +8,8 @@ export class LayoutService {
 
   public drawerState = signal<boolean>(false);
 
+  public animate = signal<boolean>(true);
+
   constructor() {}
 
   init() {
@@ -39,5 +41,9 @@ export class LayoutService {
 
   public toggleDrawer() {
     this.drawerState.update((value) => !value);
+  }
+
+  public initAnimate() {
+    this.animate.set(true);
   }
 }

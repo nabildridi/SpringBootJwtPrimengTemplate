@@ -13,6 +13,7 @@
 @import '../public/css/toast-aria.css';
 @import '../public/css/dialog-aria.css';
 @import '../public/css/date-picker-aria.css';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
