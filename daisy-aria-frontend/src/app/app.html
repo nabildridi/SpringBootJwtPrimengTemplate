@@ -1,11 +1,14 @@
-<ngx-spinner
-  bdColor="rgba(0,0,0,0.8)"
-  size="large"
-  color="#81bdc5"
-  type="ball-grid-pulse"
-  [fullScreen]="true"
-  [zIndex]="99999"
-></ngx-spinner>
+@if (spinnerService.loading() == true) {
+  <div class="spinner-container">
+    <div class="flex justify-center items-center h-screen">
+      <div class="relative inline-flex">
+        <div class="size-48 bg-primary rounded-full"></div>
+        <div class="size-48 bg-primary rounded-full absolute top-0 left-0 animate-ping"></div>
+        <div class="size-48 bg-primary rounded-full absolute top-0 left-0 animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+}
 
 <for-toast-viewport
   class="app-toast-viewport"

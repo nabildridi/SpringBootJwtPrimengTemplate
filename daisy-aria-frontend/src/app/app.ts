@@ -10,7 +10,6 @@ import {
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SignalsService } from './services/signals/signals.service';
-import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
 import { LayoutService } from './services/layout/layout.service';
 import {
   ForToastClose,
@@ -20,12 +19,12 @@ import {
   ForToastViewport,
 } from 'forty-cdk/toast';
 import { ToastService } from './services/toast/toast.service';
+import { SpinnerService } from './services/loading-spinner/spinner-service';
 
 @Component({
   imports: [
     RouterOutlet,
     CommonModule,
-    NgxSpinnerModule,
     ForToastViewport,
     ForToastTitle,
     ForToastDescription,
@@ -42,7 +41,7 @@ export class App implements OnInit, AfterViewInit {
 
   constructor(
     private signalsService: SignalsService,
-    private ngxSpinnerService: NgxSpinnerService,
+    public spinnerService: SpinnerService,
     private layoutService: LayoutService,
     private toastService: ToastService,
   ) {
@@ -67,9 +66,9 @@ export class App implements OnInit, AfterViewInit {
     }
 
     if (this.uiBlocked() == true) {
-      this.ngxSpinnerService.show();
+      this.spinnerService.show();
     } else {
-      this.ngxSpinnerService.hide();
+      this.spinnerService.hide();
     }
   }
 }

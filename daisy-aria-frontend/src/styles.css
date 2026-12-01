@@ -5,7 +5,6 @@
     business --prefersdark;
 }
 
-@import '../node_modules/ngx-spinner/animations/ball-grid-pulse.css';
 @import '../public/boxicons/boxicons.min.css';
 @import '../public/flag-icons/css/flag-icons.min.css';
 @import '../public/css/select-aria.css';
@@ -49,4 +48,17 @@ input[type='number']::-webkit-outer-spin-button {
 
 input[type='number'] {
   -moz-appearance: textfield;
+}
+
+.spinner-container {
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.32);
+  z-index: 2000;
 }
