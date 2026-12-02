@@ -1,7 +1,5 @@
 package org.nd.template.controller;
 
-import java.util.concurrent.TimeUnit;
-
 import org.nd.template.model.TestDate;
 import org.nd.template.model.User;
 import org.nd.template.services.UsersService;
@@ -31,11 +29,6 @@ public class UsersController {
 
 	@PostMapping("/paginate")
 	public Page<User> paginate(@Filter Specification<User> spec, @Pagination Pageable page) {
-		try {
-			TimeUnit.SECONDS.sleep(5);
-		} catch (InterruptedException ie) {
-			Thread.currentThread().interrupt();
-		}
 		return usersService.paginate(spec, page);
 	}
 
