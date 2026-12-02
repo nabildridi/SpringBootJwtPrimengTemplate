@@ -22,11 +22,7 @@ export type ConfirmResult = 'confirm' | 'cancel';
   encapsulation: ViewEncapsulation.None,
   imports: [ForDialogBackdrop, ForDialogTitle, ForDialogDescription, ForDialogClose],
   template: `
-    <div
-      forDialogBackdrop
-      class="programmatic-backdrop"
-      animate.enter="programmatic-backdrop-in"
-    ></div>
+    <div forDialogBackdrop class="programmatic-backdrop backdrop-in-animation"></div>
     <div class="card bg-base-100 shadow-sm">
       <div class="card-body">
         <h2 forDialogTitle class="card-title">{{ data?.title }}</h2>

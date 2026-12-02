@@ -12,9 +12,9 @@ export class ConfirmService {
       data: confirmData,
       alert: true,
       dismissible: false,
-      class: 'programmatic-dialog programmatic-dialog--pop',
-      animateLeave: 'programmatic-out',
-      backdropAnimateLeave: 'programmatic-backdrop-out',
+      class: 'programmatic-dialog in-animation',
+      animateLeave: 'out-animation',
+      backdropAnimateLeave: 'backdrop-out-animation',
     });
 
     return from(ref.closed.then((res) => res.result));

@@ -159,9 +159,9 @@ export class Bobo {
       data: {},
       modal: true,
       dismissible: false,
-      class: 'programmatic-dialog programmatic-dialog--pop',
-      animateLeave: 'programmatic-out',
-      backdropAnimateLeave: 'programmatic-backdrop-out',
+      class: 'programmatic-dialog in-animation',
+      animateLeave: 'out-animation',
+      backdropAnimateLeave: 'backdrop-out-animation',
     });
     const { result } = await ref.closed; // result: 'confirm' | 'cancel' | undefined
   }
