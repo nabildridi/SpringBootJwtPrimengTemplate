@@ -6,12 +6,12 @@
 }
 
 @import '../public/boxicons/boxicons.min.css';
-@import '../public/flag-icons/css/flag-icons.min.css';
 @import '../public/css/select-aria.css';
 @import '../public/css/table-aria.css';
 @import '../public/css/toast-aria.css';
 @import '../public/css/dialog-aria.css';
 @import '../public/css/date-picker-aria.css';
+@import '../public/css/tabler-flags.min.css';
 
 @custom-variant dark (&:is(.dark *));
 
