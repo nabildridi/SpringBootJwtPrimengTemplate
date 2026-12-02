@@ -4,13 +4,11 @@ import { Component, input } from '@angular/core';
   selector: 'daisy-styled-info',
   imports: [],
   template: `
-    <div class="border-s-6 border-accent border-t-2 border-b-2 border-r-2 p-2 bg-base-100">
-      <div class="flex items-center   gap-2">
-        @if (icon()) {
-          <i [class]="'bx bx-' + icon()"></i>
-        }
-        <span class="text-sm text-black dark:text-white">{{ label() }}</span>
-      </div>
+    <div role="alert" class="alert alert-info alert-soft hover:border-2 hover:border-primary">
+      @if (icon()) {
+        <i [class]="'bx bx-' + icon()"></i>
+      }
+      <span>{{ label() }}</span>
     </div>
   `,
 })
