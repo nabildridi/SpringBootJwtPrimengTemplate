@@ -73,8 +73,7 @@
 }
 
 .date-picker-cell[aria-disabled] {
-  color: var(--ex-muted, #585d66);
-  @apply opacity-40 cursor-not-allowed line-through;
+  @apply opacity-40 cursor-not-allowed line-through text-[#585d66];
 }
 
 .date-picker-pop-in {
