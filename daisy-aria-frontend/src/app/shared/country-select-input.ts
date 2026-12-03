@@ -46,7 +46,7 @@ import { v4 as uuidv4 } from 'uuid';
       <div forSelectTrigger class="relative w-full ">
         <span class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
           @if (value()) {
-            <i [class]="'fi fi-' + value()"></i>
+            <i [class]="'flag flag-xs flag-country-' + value()"></i>
           }
         </span>
 
@@ -84,10 +84,17 @@ import { v4 as uuidv4 } from 'uuid';
         <div forSelectContent class="select-content" animate.enter="select-pop-in">
           @for (country of countries(); track country.value) {
             <button forSelectOption type="button" class="select-option" [value]="country">
-              <span forSelectIndicator class="select-indicator">
-                <i class="bx bx-check"></i>
-              </span>
-              {{ country.label }}
+              <div class="flex flex-row justify-between w-full">
+                <div class="flex items-center space-x-2">
+                  <i [class]="'flag flag-xs flag-country-' + country.value"></i>
+                  <span>{{ country.label }}</span>
+                </div>
+                <div class="flex items-center">
+                  <span forSelectIndicator class="select-indicator">
+                    <i class="bx bx-check"></i>
+                  </span>
+                </div>
+              </div>
             </button>
           }
         </div>

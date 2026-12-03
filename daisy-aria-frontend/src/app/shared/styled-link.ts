@@ -4,14 +4,13 @@ import { Component, input } from '@angular/core';
   selector: 'n-styled-link',
   imports: [],
   template: `
-    <a
-      [href]="link()"
-      class=" font-semibold text-info hover:text-primary transition-colors relative group"
-    >
+    <a [href]="link()" class=" text-info hover:text-primary transition-colors relative group">
       {{ label() }}
       <span
-        class="absolute -bottom-0.5 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-500"
+        class="absolute -bottom-0.5 left-0 w-0 h-px bg-primary group-hover:w-full 
+        transition-all duration-500"
       ></span>
+      <i class="bx bx-arrow-up-right"></i>
     </a>
   `,
 })
