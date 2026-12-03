@@ -1,30 +1,27 @@
-<div class="min-h-screen bg-gray-50 flex flex-col justify-center items-center px-6 py-12">
-  <div class="text-center max-w-md">
-    <!-- Big 404 Accent -->
-    <h1 class="text-9xl font-extrabold text-indigo-600 tracking-widest">404</h1>
+<div class="min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-2xl">
+    <div class="mockup-browser border border-base-300 bg-base-100 shadow-sm">
+      <div class="mockup-browser-toolbar">
+        <div class="input w-full">
+          <span id="path" class="truncate">/this-page-does-not-exist</span>
+        </div>
+      </div>
 
-    <!-- Badge Label -->
-    <div
-      class="bg-indigo-100 text-indigo-700 text-xs font-semibold uppercase tracking-wider inline-block px-3 py-1 rounded-full -mt-6 mb-6"
-    >
-      Page Not Found
-    </div>
+      <div class="px-6 py-10 sm:px-10 sm:py-14 border-t border-base-300">
+        <div class="flex justify-center gap-1 mb-6" aria-label="Error 404">
+          <span class="text-7xl sm:text-8xl font-black text-error"> 404 </span>
+        </div>
 
-    <!-- Main Message -->
-    <h2 class="text-3xl font-bold text-gray-900 mb-3">Looking for something?</h2>
-    <p class="text-gray-600 mb-8 leading-relaxed">
-      Sorry, we couldn't find the page you're looking for. It might have been moved, deleted, or
-      never existed.
-    </p>
+        <h1 class="text-3xl font-bold tracking-tight">We can’t find that page</h1>
+        <p class="mt-3 max-w-prose text-base-content/70">
+          The address above doesn’t match anything on this site. It may have moved, been renamed, or
+          the link might have a typo.
+        </p>
 
-    <!-- Call to Action Buttons -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a
-        href="/"
-        class="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg shadow-md transition-colors duration-200 text-center"
-      >
-        Back to Home
-      </a>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/" class="btn btn-primary">Go to the homepage</a>
+        </div>
+      </div>
     </div>
   </div>
 </div>

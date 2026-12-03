@@ -3,8 +3,7 @@
 }
 
 .select-chevron {
-  flex: none;
-  transition: transform 0.15s ease;
+  @apply flex-none transition-transform duration-150 ease-in-out;
 }
 
 .select-trigger[aria-expanded='true'] .select-chevron {

@@ -1,6 +1,6 @@
 .date-picker-popover {
   @apply z-50 w-96 p-3.5 bg-base-100 text-base border border-base-300 rounded-md 
-  [corner-shape:squircle] shadow-sm;
+   shadow-sm;
 }
 
 .date-picker-cal {
@@ -16,9 +16,8 @@
 }
 
 .date-picker-nav {
-  transition: background 0.15s ease;
   @apply appearance-none p-0 flex-none size-7 inline-flex items-center justify-center rounded-xl
-  border border-base-300  text-base/tight cursor-pointer;
+  border border-base-300  text-base/tight cursor-pointer transition-colors duration-150 ease-in-out;
 }
 
 .date-picker-nav svg {
@@ -42,9 +41,8 @@
 }
 
 .date-picker-cell {
-  transition: background 0.12s ease;
   @apply h-8 text-center align-middle text-sm  rounded-lg cursor-pointer
-  select-none;
+  select-none transition-colors duration-120 ease-in-out;
 }
 
 .date-picker-cell:hover:not([aria-disabled]):not([data-selected]) {
@@ -77,25 +75,12 @@
 }
 
 .date-picker-pop-in {
-  transform-origin: var(--for-floating-content-transform-origin, center);
-  animation: date-picker-pop-in 0.2s var(--ex-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+  @apply origin-center animate-[date-picker-pop-in_0.2s_ease-in-out];
 }
 
 @keyframes date-picker-pop-in {
   from {
     opacity: 0;
     scale: 0.9;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .date-picker-chevron,
-  .date-picker-nav,
-  .date-picker-cell {
-    transition: none;
-  }
-
-  .date-picker-pop-in {
-    animation-duration: 0.01ms;
   }
 }
