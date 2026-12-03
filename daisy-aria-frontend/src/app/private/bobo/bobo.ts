@@ -26,6 +26,7 @@ import { HttpTopics } from '../../enums/http-topics';
 import { AppHttpService } from '../../services/http/app-http.service';
 import { CalendarDate } from '@internationalized/date';
 import { today, getLocalTimeZone } from '@internationalized/date';
+import { DaisyToggleInput } from '../../shared/toggle-input';
 
 interface pageData {
   username: string;
@@ -40,6 +41,7 @@ interface pageData {
   colorsButtons: string[];
   makeDate: CalendarDate | null;
   glucose: number | null;
+  toggleMark: boolean;
 }
 
 @Component({
@@ -61,6 +63,7 @@ interface pageData {
     DaisyLighthouse,
     DaisyNumberInput,
     DaisyCollapse,
+    DaisyToggleInput,
   ],
   selector: 'app-bobo',
   styleUrl: './bobo.css',
@@ -80,6 +83,7 @@ export class Bobo {
     colorsButtons: [],
     makeDate: today(getLocalTimeZone()),
     glucose: null,
+    toggleMark: false,
   });
 
   pageForm = form(this.pageModel, (fieldPath) => {
