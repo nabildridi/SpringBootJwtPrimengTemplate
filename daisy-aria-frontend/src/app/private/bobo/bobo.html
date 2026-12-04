@@ -35,6 +35,15 @@
         size="toggle-md"
       ></n-toggle-input>
     </div>
+
+    <div>
+      <n-select-input
+        [formField]="pageForm.selectValue"
+        label="Single select"
+        [sourceList]="colorsList"
+        icon="scan"
+      ></n-select-input>
+    </div>
   </n-collapse>
 
   <div class="mt-8">
@@ -91,15 +100,13 @@
   </div>
 
   <div>
-    <div>
-      <n-number-input
-        [formField]="pageForm.glucose"
-        label="Glucose"
-        icon="dialpad"
-        [mini]="0"
-        [maxi]="10"
-      ></n-number-input>
-    </div>
+    <n-number-input
+      [formField]="pageForm.glucose"
+      label="Glucose"
+      icon="dialpad"
+      [mini]="0"
+      [maxi]="10"
+    ></n-number-input>
   </div>
 
   <button type="submit" [disabled]="pageForm().invalid()" class="daisy-btn">Submit</button>
