@@ -3,7 +3,6 @@ import {
   Component,
   input,
   model,
-  OnInit,
   signal,
   ViewEncapsulation,
 } from '@angular/core';
@@ -114,7 +113,7 @@ import {
     }
   `,
 })
-export class DaisyPasswordGenerator implements FormValueControl<string | null>, OnInit {
+export class DaisyPasswordGenerator implements FormValueControl<string | null> {
   label = input<string>('');
   value = model<string | null>(null);
   invalid = input<boolean>(false);
@@ -124,8 +123,6 @@ export class DaisyPasswordGenerator implements FormValueControl<string | null>, 
   passwordLength: number = 8;
 
   inputId: string = uniqueString();
-
-  ngOnInit(): void {}
 
   toggle() {
     this.show.update((value) => !value);

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, model, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
 import {
@@ -54,7 +54,7 @@ import {
     </div>
   `,
 })
-export class DaisyNumberInput implements FormValueControl<number | null>, OnInit {
+export class DaisyNumberInput implements FormValueControl<number | null> {
   value = model<number | null>(null);
   label = input<string>('');
   maxi = input.required<number>();
@@ -64,10 +64,6 @@ export class DaisyNumberInput implements FormValueControl<number | null>, OnInit
   icon = input<string | null>(null);
 
   inputId: string = uniqueString();
-
-  constructor() {}
-
-  ngOnInit(): void {}
 
   clear() {
     this.value.set(null);

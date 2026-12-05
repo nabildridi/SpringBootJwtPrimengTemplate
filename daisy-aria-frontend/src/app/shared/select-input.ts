@@ -3,7 +3,6 @@ import {
   Component,
   input,
   model,
-  OnInit,
   signal,
   ViewEncapsulation,
 } from '@angular/core';
@@ -20,7 +19,7 @@ import { FocusRemover } from '../services/utils/focus-remover';
   template: `
     <div class="dropdown w-full">
       <div class="relative w-full ">
-        <span class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
+        <span class="pointer-events-none absolute inset-y-0 inset-s-0 flex items-center ps-3.5">
           <i [class]="'bx bx-' + icon()" [ariaInvalid]="invalid()"></i>
         </span>
 
@@ -29,9 +28,8 @@ import { FocusRemover } from '../services/utils/focus-remover';
           role="button"
           [id]="inputId"
           class="peer block h-14 w-full appearance-none rounded-md border border-base-200 
-              bg-base-100 dark:bg-base-300
-             px-3 ps-11 pe-11 pb-2.5 pt-6 text-sm 
-             focus:border-primary focus:outline-none focus:ring-0 hover:border-primary
+                bg-base-100 dark:bg-base-300 px-3 ps-11 pe-11 pb-2.5 pt-6 text-sm 
+                focus:border-primary focus:outline-none focus:ring-0 hover:border-primary
              "
           [ariaInvalid]="invalid()"
         >
@@ -42,15 +40,18 @@ import { FocusRemover } from '../services/utils/focus-remover';
 
         <label
           [for]="inputId"
-          class="pointer-events-none absolute start-11 top-4 z-10 origin-[0] -translate-y-3 scale-75 transform text-sm 
-             duration-200
-             peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100
-             peer-focus:-translate-y-3 peer-focus:scale-75 text-dark dark:text-white"
+          class="pointer-events-none absolute inset-s-11 top-4 z-10 origin-left -translate-y-3 
+                scale-75 transform text-sm duration-200
+                peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100
+                peer-focus:-translate-y-3 peer-focus:scale-75 text-dark dark:text-white"
           [class.requ]="required()"
           >{{ label() }}
         </label>
 
-        <span class="cursor-pointer  absolute inset-y-0 end-0 flex items-center pe-3.5 space-x-2">
+        <span
+          class="cursor-pointer  absolute inset-y-0 inset-e-0 flex items-center pe-3.5 
+                      space-x-2"
+        >
           @if (value() != null) {
             <i class="bx bx-x cursor-pointer" (click)="clear()"></i>
           }
@@ -61,7 +62,8 @@ import { FocusRemover } from '../services/utils/focus-remover';
       <!-- dropdown -->
       <div
         tabindex="-1"
-        class="dropdown-content w-full bg-base-100 rounded-box z-1 h-52 overflow-auto p-2 shadow-sm"
+        class="dropdown-content w-full bg-base-100 rounded-box z-1 h-52 overflow-auto p-2 
+        shadow-sm"
       >
         @for (item of sourceList(); track $index) {
           <button
@@ -72,7 +74,7 @@ import { FocusRemover } from '../services/utils/focus-remover';
             FocusRemover
           >
             <div class="flex flex-row justify-between w-full">
-              <div class="flex items-center space-x-2">
+              <div class="flex items-center">
                 <span>{{ item.label }}</span>
               </div>
               <div class="flex items-center">
@@ -87,7 +89,7 @@ import { FocusRemover } from '../services/utils/focus-remover';
     </div>
   `,
 })
-export class DaisySelectInput implements FormValueControl<string | null>, OnInit {
+export class DaisySelectInput implements FormValueControl<string | null> {
   value = model<string | null>(null);
   sourceList = input.required<any[]>();
   label = input<string>('');
@@ -98,10 +100,6 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
   selectedItem = signal<any>(null);
 
   inputId: string = uniqueString();
-
-  constructor() {}
-
-  ngOnInit(): void {}
 
   clear() {
     this.value.set(null);

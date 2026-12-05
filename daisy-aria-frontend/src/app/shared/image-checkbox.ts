@@ -1,4 +1,4 @@
-import { Component, input, model, OnInit, signal } from '@angular/core';
+import { Component, input, model, OnInit } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 
 export interface ImageCheckboxData {
@@ -44,14 +44,12 @@ export interface ImageCheckboxData {
     </fieldset>
   `,
 })
-export class DaisyImageCheckbox implements FormValueControl<string[] | null>, OnInit {
+export class DaisyImageCheckbox implements FormValueControl<string[] | null> {
   value = model<string[] | null>(null);
   label = input<string>('');
   sourceList = input<ImageCheckboxData[]>();
   invalid = input<boolean>(false);
   required = input<boolean>(false);
-
-  ngOnInit(): void {}
 
   toggle(event: Event, option: ImageCheckboxData) {
     if (this.value() == null) {

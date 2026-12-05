@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  OnInit,
-  ViewEncapsulation,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model, ViewEncapsulation } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
 import { type CalendarDate } from '@internationalized/date';
@@ -123,7 +116,7 @@ import { provideInternationalizedDateAdapter } from 'forty-cdk/internationalized
     </div>
   `,
 })
-export class DaisyDateInput implements FormValueControl<CalendarDate | null>, OnInit {
+export class DaisyDateInput implements FormValueControl<CalendarDate | null> {
   value = model<CalendarDate | null>(null);
   label = input<string>('');
   invalid = input<boolean>(false);
@@ -132,8 +125,6 @@ export class DaisyDateInput implements FormValueControl<CalendarDate | null>, On
   icon = input<string | null>(null);
 
   inputId: string = uniqueString();
-
-  ngOnInit(): void {}
 
   clear() {
     this.value.set(null);

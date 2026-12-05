@@ -1,10 +1,11 @@
 @if (spinnerService.loading() == true) {
   <div class="spinner-container">
     <div class="flex justify-center items-center h-screen">
-      <div class="relative inline-flex">
-        <div class="size-48 bg-primary rounded-full"></div>
-        <div class="size-48 bg-primary rounded-full absolute top-0 left-0 animate-ping"></div>
-        <div class="size-48 bg-primary rounded-full absolute top-0 left-0 animate-pulse"></div>
+      <div class="orbital-loader">
+        <div class="orbital-ring"></div>
+        <div class="orbital-ring"></div>
+        <div class="orbital-ring"></div>
+        <div class="orbital-center"></div>
       </div>
     </div>
   </div>

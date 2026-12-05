@@ -1,5 +1,5 @@
-import { Component, input, model, OnInit } from '@angular/core';
-import { FormCheckboxControl, FormValueControl } from '@angular/forms/signals';
+import { Component, input, model } from '@angular/core';
+import { FormCheckboxControl } from '@angular/forms/signals';
 
 @Component({
   selector: 'n-toggle-input',
@@ -16,15 +16,13 @@ import { FormCheckboxControl, FormValueControl } from '@angular/forms/signals';
     </label>
   `,
 })
-export class DaisyToggleInput implements FormCheckboxControl, OnInit {
+export class DaisyToggleInput implements FormCheckboxControl {
   checked = model<boolean>(false);
   label = input<string>('');
   color = input<string>('');
   size = input<string>('');
   invalid = input<boolean>(false);
   required = input<boolean>(false);
-
-  ngOnInit(): void {}
 
   toggle() {
     this.checked.update((val) => !val);

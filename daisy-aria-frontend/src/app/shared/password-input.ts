@@ -1,4 +1,4 @@
-import { Component, input, model, OnInit, signal } from '@angular/core';
+import { Component, input, model, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
 
@@ -47,7 +47,7 @@ import uniqueString from '../services/utils/unique-string';
     </div>
   `,
 })
-export class DaisyPasswordInput implements FormValueControl<string | null>, OnInit {
+export class DaisyPasswordInput implements FormValueControl<string | null> {
   value = model<string | null>(null);
   label = input<string>('');
   invalid = input<boolean>(false);
@@ -56,8 +56,6 @@ export class DaisyPasswordInput implements FormValueControl<string | null>, OnIn
   show = signal<boolean>(false);
 
   inputId: string = uniqueString();
-
-  ngOnInit(): void {}
 
   toggle() {
     this.show.update((value) => !value);

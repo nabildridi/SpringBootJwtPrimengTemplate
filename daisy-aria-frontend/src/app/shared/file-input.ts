@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, model, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
 import { ForFileUpload, ForFileUploadInput, ForFileUploadTrigger } from 'forty-cdk/file-upload';
@@ -66,7 +66,7 @@ import { ForFileUpload, ForFileUploadInput, ForFileUploadTrigger } from 'forty-c
     </div>
   `,
 })
-export class DaisyFileInput implements FormValueControl<File | null>, OnInit {
+export class DaisyFileInput implements FormValueControl<File | null> {
   value = model<File | null>(null);
   label = input<string>('');
   invalid = input<boolean>(false);
@@ -92,8 +92,6 @@ export class DaisyFileInput implements FormValueControl<File | null>, OnInit {
     }
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
-
-  ngOnInit(): void {}
 
   protected clear() {
     this.value.set(null);

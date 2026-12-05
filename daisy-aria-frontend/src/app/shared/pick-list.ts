@@ -89,8 +89,6 @@ export class DaisyPickList implements FormValueControl<string[] | null>, OnInit 
   sourceList = signal<any[]>([]);
   targetList = signal<any[]>([]);
 
-  constructor() {}
-
   protected onDrop(event: ForDragDropEvent): void {
     this.targetList.update((targets) =>
       moveItemInArray(targets, event.previousIndex, event.currentIndex),

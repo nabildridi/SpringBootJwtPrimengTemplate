@@ -46,8 +46,6 @@ export class DaisyMultiButtonSelector implements FormValueControl<string[] | nul
   itemsList = signal<any[]>([]);
   inputName: string = uniqueString();
 
-  constructor() {}
-
   ngOnInit(): void {
     this.itemsList.set(this.listItems()!);
   }

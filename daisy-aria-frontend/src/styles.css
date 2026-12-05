@@ -54,3 +54,73 @@ input[type='number'] {
 .spinner-container {
   @apply fixed h-full w-full flex justify-center items-center top-0 left-0 z-2000 bg-black/32;
 }
+
+/* 2. Orbital Rings Loader */
+.orbital-loader {
+  width: 160px;
+  height: 160px;
+  position: relative;
+}
+
+.orbital-ring {
+  position: absolute;
+  border: 3px solid transparent;
+  border-radius: 50%;
+}
+
+.orbital-ring:nth-child(1) {
+  width: 160px;
+  height: 160px;
+  border-top-color: #ff6b6b;
+  animation: orbit 1.5s linear infinite;
+}
+
+.orbital-ring:nth-child(2) {
+  width: 140px;
+  height: 140px;
+  top: 10px;
+  left: 10px;
+  border-right-color: #48dbfb;
+  animation: orbit 1.2s linear infinite reverse;
+}
+
+.orbital-ring:nth-child(3) {
+  width: 120px;
+  height: 120px;
+  top: 20px;
+  left: 20px;
+  border-bottom-color: #feca57;
+  animation: orbit 0.9s linear infinite;
+}
+
+.orbital-center {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  top: 50px;
+  left: 50px;
+  background: linear-gradient(45deg, #ff6b6b, #48dbfb);
+  border-radius: 50%;
+  animation: pulse-glow 1s ease-in-out infinite;
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(72, 219, 251, 0.8);
+  }
+}

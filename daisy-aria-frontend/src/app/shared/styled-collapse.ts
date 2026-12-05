@@ -6,7 +6,9 @@ import { Component, input } from '@angular/core';
   template: `
     <div class="collapse collapse-arrow bg-base-100">
       <input type="checkbox" checked="checked" />
-      <div class="collapse-title bg-info font-semibold after:start-5 after:end-auto pe-4 ps-12">
+      <div
+        class="collapse-title bg-info font-semibold after:inset-s-5 after:inset-e-auto pe-4 ps-12"
+      >
         {{ title() }}
       </div>
       <div class="collapse-content">
