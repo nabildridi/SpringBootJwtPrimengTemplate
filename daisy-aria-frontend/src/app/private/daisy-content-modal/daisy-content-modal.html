@@ -1,0 +1,27 @@
+<div class="w-full max-w-2xl">
+  <div class="mockup-browser border border-base-300 bg-base-100 shadow-sm">
+    <div class="mockup-browser-toolbar">
+      <div class="input w-full">
+        <span id="path" class="truncate">/this-page-does-not-exist</span>
+      </div>
+    </div>
+
+    <div class="px-6 py-10 sm:px-10 sm:py-14 border-t border-base-300 content-center">
+      <div class="flex justify-center gap-1 mb-6" aria-label="Error 404">
+        <span class="text-7xl sm:text-8xl font-black text-error"> 404 </span>
+      </div>
+
+      <h1 class="text-3xl font-bold tracking-tight">We can’t find that page</h1>
+      <p class="mt-3 max-w-prose text-base-content/70">
+        The address above doesn’t match anything on this site. It may have moved, been renamed, or
+        the link might have a typo.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3 justify-center w-full">
+        <button type="button" (click)="submitValue()" class="btn btn-primary">
+          Go to the homepage
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

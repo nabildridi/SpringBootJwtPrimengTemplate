@@ -13,7 +13,7 @@
   <div class="navbar-end gap-2">
     <button class="daisy-btn btn-primary" routerLink="/login">Sign in</button>
 
-    <button class="daisy-btn btn-primary" routerLink="/login">Get started</button>
+    <button class="daisy-btn btn-primary" (click)="openDialog()">Open</button>
 
     <button class="daisy-btn btn-circle btn-primary" (click)="toggleDarkMode()">
       <i [class]="layoutService.darkMode() ? 'bx bx-sun' : 'bx bx-moon'"></i>
