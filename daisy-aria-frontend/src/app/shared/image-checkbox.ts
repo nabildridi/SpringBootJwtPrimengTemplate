@@ -1,6 +1,5 @@
 import { Component, input, model, OnInit, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { v4 as uuidv4 } from 'uuid';
 
 export interface ImageCheckboxData {
   label: string;
@@ -51,8 +50,6 @@ export class DaisyImageCheckbox implements FormValueControl<string[] | null>, On
   sourceList = input<ImageCheckboxData[]>();
   invalid = input<boolean>(false);
   required = input<boolean>(false);
-
-  inputId: string = uuidv4();
 
   ngOnInit(): void {}
 

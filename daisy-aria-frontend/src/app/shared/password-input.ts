@@ -1,6 +1,6 @@
 import { Component, input, model, OnInit, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { v4 as uuidv4 } from 'uuid';
+import uniqueString from '../services/utils/unique-string';
 
 @Component({
   selector: 'n-password-input',
@@ -55,7 +55,7 @@ export class DaisyPasswordInput implements FormValueControl<string | null>, OnIn
 
   show = signal<boolean>(false);
 
-  inputId: string = uuidv4();
+  inputId: string = uniqueString();
 
   ngOnInit(): void {}
 

@@ -19,7 +19,7 @@ import {
   ForSelectTrigger,
   ForSelectValue,
 } from 'forty-cdk/select';
-import { v4 as uuidv4 } from 'uuid';
+import uniqueString from '../services/utils/unique-string';
 
 @Component({
   selector: 'n-country-select-input',
@@ -111,7 +111,7 @@ export class DaisyCountrySelectInput implements FormValueControl<string | null>,
   countries = signal<any[]>([]);
 
   selectValues = signal<any[]>([]);
-  inputId: string = uuidv4();
+  inputId: string = uniqueString();
 
   constructor(private countriesService: CountriesService) {
     this.countries.set(environment.countries);

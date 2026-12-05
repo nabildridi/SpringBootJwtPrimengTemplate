@@ -8,7 +8,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { v4 as uuidv4 } from 'uuid';
+import uniqueString from '../services/utils/unique-string';
 import { FormsModule } from '@angular/forms';
 import {
   ForHoverCard,
@@ -123,7 +123,7 @@ export class DaisyPasswordGenerator implements FormValueControl<string | null>, 
   show = signal<boolean>(false);
   passwordLength: number = 8;
 
-  inputId: string = uuidv4();
+  inputId: string = uniqueString();
 
   ngOnInit(): void {}
 

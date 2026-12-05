@@ -1,6 +1,6 @@
 import { Component, input, model } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { v4 as uuidv4 } from 'uuid';
+import uniqueString from '../services/utils/unique-string';
 import { FormsModule } from '@angular/forms';
 
 export type TriState = boolean | null;
@@ -86,7 +86,7 @@ export class DaisyTristate implements FormValueControl<TriState> {
   falseLabel = input.required<string>();
   nullLabel = input.required<string>();
 
-  inputName: string = uuidv4();
+  inputName: string = uniqueString();
 
   setValue(value: TriState) {
     this.value.update((item: TriState) => (item = value));

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model, OnInit } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { v4 as uuidv4 } from 'uuid';
+import uniqueString from '../services/utils/unique-string';
 import {
   ForNumberInput,
   ForNumberInputDecrement,
@@ -63,7 +63,7 @@ export class DaisyNumberInput implements FormValueControl<number | null>, OnInit
   required = input<boolean>(false);
   icon = input<string | null>(null);
 
-  inputId: string = uuidv4();
+  inputId: string = uniqueString();
 
   constructor() {}
 

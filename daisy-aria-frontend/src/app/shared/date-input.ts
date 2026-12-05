@@ -7,7 +7,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { v4 as uuidv4 } from 'uuid';
+import uniqueString from '../services/utils/unique-string';
 import { type CalendarDate } from '@internationalized/date';
 import {
   ForCalendar,
@@ -131,7 +131,7 @@ export class DaisyDateInput implements FormValueControl<CalendarDate | null>, On
 
   icon = input<string | null>(null);
 
-  inputId: string = uuidv4();
+  inputId: string = uniqueString();
 
   ngOnInit(): void {}
 

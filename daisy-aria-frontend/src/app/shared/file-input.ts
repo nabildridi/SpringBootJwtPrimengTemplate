@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model, OnInit, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { v4 as uuidv4 } from 'uuid';
+import uniqueString from '../services/utils/unique-string';
 import { ForFileUpload, ForFileUploadInput, ForFileUploadTrigger } from 'forty-cdk/file-upload';
 
 @Component({
@@ -73,7 +73,7 @@ export class DaisyFileInput implements FormValueControl<File | null>, OnInit {
   required = input<boolean>(false);
   icon = input<string | null>(null);
 
-  inputId: string = uuidv4();
+  inputId: string = uniqueString();
   preview = signal<string | ArrayBuffer | null>('');
 
   protected onFiles(list: FileList): void {

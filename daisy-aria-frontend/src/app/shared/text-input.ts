@@ -1,6 +1,6 @@
 import { Component, input, model, OnInit } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { v4 as uuidv4 } from 'uuid';
+import uniqueString from '../services/utils/unique-string';
 
 @Component({
   selector: 'n-text-input',
@@ -49,7 +49,7 @@ export class DaisyTextInput implements FormValueControl<string | null>, OnInit {
   type = input<string>('text');
   icon = input<string | null>(null);
 
-  inputId: string = uuidv4();
+  inputId: string = uniqueString();
 
   ngOnInit(): void {}
 

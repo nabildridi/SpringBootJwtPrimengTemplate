@@ -1,7 +1,7 @@
 import { Component, input, model, OnInit, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { FormsModule } from '@angular/forms';
-import { v4 as uuidv4 } from 'uuid';
+import uniqueString from '../services/utils/unique-string';
 
 @Component({
   selector: 'n-multi-button-selector',
@@ -44,7 +44,7 @@ export class DaisyMultiButtonSelector implements FormValueControl<string[] | nul
   required = input<boolean>(false);
 
   itemsList = signal<any[]>([]);
-  inputName: string = uuidv4();
+  inputName: string = uniqueString();
 
   constructor() {}
 
