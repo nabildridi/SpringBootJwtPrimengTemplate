@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 
 import { FormValueControl } from '@angular/forms/signals';
-import { v4 as uuidv4 } from 'uuid';
+import uniqueString from '../services/utils/unique-string';
 import { FocusRemover } from '../services/utils/focus-remover';
 
 @Component({
@@ -97,7 +97,7 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
 
   selectedItem = signal<any>(null);
 
-  inputId: string = uuidv4();
+  inputId: string = uniqueString();
 
   constructor() {}
 
