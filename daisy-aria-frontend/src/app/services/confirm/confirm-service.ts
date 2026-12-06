@@ -1,22 +1,22 @@
-import { Component, inject, Service } from '@angular/core';
-import { ForDialogManager } from 'forty-cdk/dialog';
-import { ConfirmData, ConfirmResult, DaisyConfirm } from '../../shared/confirm-dialog';
-import { from, Observable } from 'rxjs';
+import { inject, Service } from '@angular/core';
+import { DaisyConfirm } from '../../shared/confirm-dialog';
+
+import { Dialog, DialogRef } from '@angular/cdk/dialog';
+
+export interface ConfirmData {
+  readonly title: string;
+  readonly message: string;
+  readonly confirmText: string;
+  readonly cancelText: string;
+}
 
 @Service()
 export class ConfirmService {
-  private forDialogManager = inject(ForDialogManager);
+  private cdkDialog = inject(Dialog);
 
-  open(confirmData: ConfirmData): Observable<'confirm' | 'cancel' | undefined> {
-    const ref = this.forDialogManager.open<DaisyConfirm, ConfirmResult, ConfirmData>(DaisyConfirm, {
-      data: confirmData,
-      alert: true,
-      dismissible: false,
-      class: 'programmatic-dialog in-animation',
-      animateLeave: 'out-animation',
-      backdropAnimateLeave: 'backdrop-out-animation',
-    });
+  open(confirmData: ConfirmData): DialogRef<unknown, DaisyConfirm> {
+    let dialogRef = this.cdkDialog.open(DaisyConfirm, { data: confirmData, disableClose: true });
 
-    return from(ref.closed.then((res) => res.result));
+    return dialogRef;
   }
 }

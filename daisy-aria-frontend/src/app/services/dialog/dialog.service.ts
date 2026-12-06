@@ -1,5 +1,4 @@
 import { inject, Service, Type } from '@angular/core';
-
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
 
 @Service()

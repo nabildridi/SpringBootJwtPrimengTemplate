@@ -6,10 +6,7 @@ import { DaisyTextInput } from '../../shared/text-input';
 import { DaisyPasswordInput } from '../../shared/password-input';
 import { DaisyCountrySelectInput } from '../../shared/country-select-input';
 import { DaisyFileInput } from '../../shared/file-input';
-import { ForDialogManager } from 'forty-cdk/dialog';
-import { ConfirmData } from '../../shared/confirm-dialog';
-import { ConfirmService } from '../../services/confirm/confirm-service';
-import { TestModal } from '../test-modal/test-modal';
+import { ConfirmData, ConfirmService } from '../../services/confirm/confirm-service';
 import { DaisyPasswordGenerator } from '../../shared/password-generator';
 import { DaisyMultiButtonSelector } from '../../shared/multi-button-selector';
 import { environment } from '../../../environments/environment';
@@ -28,6 +25,8 @@ import { CalendarDate } from '@internationalized/date';
 import { today, getLocalTimeZone } from '@internationalized/date';
 import { DaisyToggleInput } from '../../shared/toggle-input';
 import { DaisySelectInput } from '../../shared/select-input';
+import { DialogService } from '../../services/dialog/dialog.service';
+import { DaisyContentModal } from '../daisy-content-modal/daisy-content-modal';
 
 interface pageData {
   username: string;
@@ -117,8 +116,8 @@ export class Bobo {
   constructor(
     private toastService: ToastService,
     private confirmService: ConfirmService,
-    private forDialogManager: ForDialogManager,
     private appHttpService: AppHttpService,
+    private dialogService: DialogService,
   ) {
     this.countries = environment.countries;
   }
@@ -154,24 +153,22 @@ export class Bobo {
       cancelText: 'Annuler',
     };
 
-    this.confirmService.open(confirmTexts).subscribe({
-      next: (result: any) => {
-        if (result) {
-          console.log(result);
-        }
-      },
+    let dialogRef = this.confirmService.open(confirmTexts);
+
+    dialogRef.closed.subscribe((result) => {
+      console.log(result);
     });
   }
 
   async openModal() {
-    const ref = this.forDialogManager.open(TestModal, {
-      data: {},
-      modal: true,
-      dismissible: false,
-      class: 'programmatic-dialog in-animation',
-      animateLeave: 'out-animation',
-      backdropAnimateLeave: 'backdrop-out-animation',
+    console.log('Opening dialog with custom content');
+    let dialogRef = this.dialogService.open(DaisyContentModal, {
+      userName: 'nabil',
+      userId: 99,
     });
-    const { result } = await ref.closed; // result: 'confirm' | 'cancel' | undefined
+
+    dialogRef.closed.subscribe((result) => {
+      console.log(result);
+    });
   }
 }

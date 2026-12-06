@@ -1,18 +1,12 @@
-import { ChangeDetectionStrategy, Component, Input, ViewEncapsulation } from '@angular/core';
 import {
-  ForDialogBackdrop,
-  ForDialogClose,
-  ForDialogDescription,
-  ForDialogTitle,
-  injectDialogData,
-} from 'forty-cdk/dialog';
-
-export interface ConfirmData {
-  readonly title: string;
-  readonly message: string;
-  readonly confirmText: string;
-  readonly cancelText: string;
-}
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
+import { ConfirmData } from '../services/confirm/confirm-service';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 
 export type ConfirmResult = 'confirm' | 'cancel';
 
@@ -20,21 +14,20 @@ export type ConfirmResult = 'confirm' | 'cancel';
   selector: 'n-confirm',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [ForDialogBackdrop, ForDialogTitle, ForDialogDescription, ForDialogClose],
+  imports: [],
   template: `
-    <div forDialogBackdrop class="programmatic-backdrop backdrop-in-animation"></div>
     <div class="card bg-base-100 shadow-sm">
       <div class="card-body">
-        <h2 forDialogTitle class="card-title">{{ data?.title }}</h2>
-        <p forDialogDescription>
-          {{ data?.message }}
+        <h2 class="card-title">{{ data().title }}</h2>
+        <p>
+          {{ data().message }}
         </p>
         <div class="card-actions justify-end">
-          <button class="btn" forDialogClose [closeWith]="cancel">
-            {{ data?.cancelText }}
+          <button class="daisy-btn" (click)="onCancel()">
+            {{ data().cancelText }}
           </button>
-          <button class="btn btn-error" forDialogClose [closeWith]="confirm">
-            {{ data?.confirmText }}
+          <button class="daisy-btn btn-error" (click)="onConfirm()">
+            {{ data().confirmText }}
           </button>
         </div>
       </div>
@@ -42,7 +35,16 @@ export type ConfirmResult = 'confirm' | 'cancel';
   `,
 })
 export class DaisyConfirm {
-  protected readonly data = injectDialogData<ConfirmData>();
-  protected readonly cancel: ConfirmResult = 'cancel';
-  protected readonly confirm: ConfirmResult = 'confirm';
+  dialogRef = inject(DialogRef<boolean>);
+  data = signal(inject(DIALOG_DATA) as ConfirmData);
+
+  constructor() {}
+
+  onCancel(): void {
+    this.dialogRef.close(false);
+  }
+
+  onConfirm(): void {
+    this.dialogRef.close(true);
+  }
 }

@@ -2,8 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AppLogoText } from '../../layout/app.logo.text';
 import { LayoutService } from '../../services/layout/layout.service';
-import { DialogService } from '../../services/dialog/dialog.service';
-import { DaisyContentModal } from '../../private/daisy-content-modal/daisy-content-modal';
+import { ConfirmData, ConfirmService } from '../../services/confirm/confirm-service';
 
 @Component({
   imports: [RouterLink, AppLogoText],
@@ -14,7 +13,7 @@ import { DaisyContentModal } from '../../private/daisy-content-modal/daisy-conte
 export class Landing {
   constructor(
     public layoutService: LayoutService,
-    private dialogService: DialogService,
+    private confirmService: ConfirmService,
   ) {}
 
   toggleDarkMode() {
@@ -22,11 +21,14 @@ export class Landing {
   }
 
   openDialog() {
-    console.log('Opening dialog with custom content');
-    let dialogRef = this.dialogService.open(DaisyContentModal, {
-      userName: 'nabil',
-      userId: 99,
-    });
+    let confirmTexts: ConfirmData = {
+      title: 'Effacer compte?',
+      message: 'cet action is permanent and cannot be undone.',
+      confirmText: 'Confirmer',
+      cancelText: 'Annuler',
+    };
+
+    let dialogRef = this.confirmService.open(confirmTexts);
 
     dialogRef.closed.subscribe((result) => {
       console.log(result);
