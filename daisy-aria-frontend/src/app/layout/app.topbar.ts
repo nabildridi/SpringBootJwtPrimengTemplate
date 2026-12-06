@@ -4,10 +4,11 @@ import { AppLogoText } from './app.logo.text';
 import { LayoutService } from '../services/layout/layout.service';
 import { Router } from '@angular/router';
 import { StorageService } from '../services/storage/storage-service';
+import { DaisySwap } from '../shared/swap';
 
 @Component({
   selector: 'app-topbar',
-  imports: [AppLogoText],
+  imports: [AppLogoText, DaisySwap],
   template: ` <!-- Navbar -->
     <nav class="navbar shrink-0 w-full bg-mauve-300 dark:bg-mauve-800 dark:text-white">
       <div class="flex w-full justify-between content-center">
@@ -25,13 +26,13 @@ import { StorageService } from '../services/storage/storage-service';
         </div>
         <app-logo-text></app-logo-text>
         <div class="flex gap-x-2">
-          <button
-            class="daisy-btn btn-circle btn-primary swap swap-rotate"
-            (click)="toggleDarkMode()"
-          >
-            <i [class]="layoutService.darkMode() ? 'swap-on' : 'swap-off'" class="bx bx-sun"></i>
-            <i [class]="!layoutService.darkMode() ? 'swap-on' : 'swap-off'" class="bx bx-moon"></i>
-          </button>
+          <n-swap
+            iconOn="moon"
+            iconOff="sun"
+            [initalValue]="layoutService.darkMode()"
+            (onSwap)="toggleDarkMode()"
+            variant="primary"
+          ></n-swap>
           <button class="daisy-btn btn-circle btn-accent" (click)="logout()">
             <i class="bx bx-user"></i>
           </button>

@@ -3,9 +3,10 @@ import { RouterLink } from '@angular/router';
 import { AppLogoText } from '../../layout/app.logo.text';
 import { LayoutService } from '../../services/layout/layout.service';
 import { ConfirmData, ConfirmService } from '../../services/confirm/confirm-service';
+import { DaisySwap } from '../../shared/swap';
 
 @Component({
-  imports: [RouterLink, AppLogoText],
+  imports: [RouterLink, AppLogoText, DaisySwap],
   selector: 'app-landing',
   styleUrl: './landing.css',
   templateUrl: './landing.html',

@@ -15,9 +15,13 @@
 
     <button class="daisy-btn btn-primary" (click)="openDialog()">Open</button>
 
-    <button class="daisy-btn btn-circle btn-primary" (click)="toggleDarkMode()">
-      <i [class]="layoutService.darkMode() ? 'bx bx-sun' : 'bx bx-moon'"></i>
-    </button>
+    <n-swap
+      iconOn="moon"
+      iconOff="sun"
+      [initalValue]="layoutService.darkMode()"
+      (onSwap)="toggleDarkMode()"
+      variant="primary"
+    ></n-swap>
   </div>
 </header>
 
