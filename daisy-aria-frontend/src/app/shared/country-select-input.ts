@@ -3,6 +3,7 @@ import {
   Component,
   input,
   model,
+  OnInit,
   signal,
   ViewEncapsulation,
 } from '@angular/core';
@@ -10,12 +11,14 @@ import {
 import { FormValueControl } from '@angular/forms/signals';
 import { environment } from '../../environments/environment';
 import uniqueString from '../services/utils/unique-string';
+import { CountriesService } from '../services/countries/countries-service';
+import { FocusRemover } from '../services/utils/focus-remover';
 
 @Component({
   selector: 'n-country-select-input',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [],
+  imports: [FocusRemover],
   template: `
     <div class="dropdown w-full">
       <div class="relative w-full ">
@@ -42,7 +45,7 @@ import uniqueString from '../services/utils/unique-string';
 
         <label
           [for]="inputId"
-          class="pointer-events-none absolute inset-s-11 top-4 z-10 origin-left -translate-y-3 
+          class="pointer-events-none absolute inset-s-11 top-4 origin-left -translate-y-3 
                 scale-75 transform text-sm duration-200
                 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100
                 peer-focus:-translate-y-3 peer-focus:scale-75 text-dark dark:text-white"
@@ -64,7 +67,7 @@ import uniqueString from '../services/utils/unique-string';
       <!-- dropdown -->
       <div
         tabindex="-1"
-        class="dropdown-content w-full bg-base-100 rounded-box z-1 h-52 overflow-auto p-2 
+        class="dropdown-content w-full bg-base-100 rounded-box z-50 h-52 overflow-auto p-2 
         shadow-sm"
       >
         @for (item of countries(); track $index) {
@@ -76,7 +79,7 @@ import uniqueString from '../services/utils/unique-string';
             FocusRemover
           >
             <div class="flex flex-row justify-between w-full">
-              <div class="flex items-center">
+              <div class="flex items-center space-x-2">
                 <i [class]="'flag flag-xs flag-country-' + item.value"></i>
                 <span>{{ item.label }}</span>
               </div>
@@ -92,7 +95,7 @@ import uniqueString from '../services/utils/unique-string';
     </div>
   `,
 })
-export class DaisyCountrySelectInput implements FormValueControl<string | null> {
+export class DaisyCountrySelectInput implements FormValueControl<string | null>, OnInit {
   value = model<string | null>(null);
   label = input<string>('');
   invalid = input<boolean>(false);
@@ -103,8 +106,14 @@ export class DaisyCountrySelectInput implements FormValueControl<string | null> 
   selectedItem = signal<any>(null);
   inputId: string = uniqueString();
 
-  constructor() {
+  constructor(private countriesService: CountriesService) {
     this.countries.set(environment.countries);
+  }
+
+  ngOnInit(): void {
+    if (this.value() != null) {
+      this.selectedItem.set(this.countriesService.getCountryObject(this.value()!));
+    }
   }
 
   clear() {

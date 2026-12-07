@@ -86,7 +86,7 @@ export class Bobo {
     makeDate: today(getLocalTimeZone()),
     glucose: null,
     toggleMark: false,
-    selectValue: null,
+    selectValue: 'val8',
   });
 
   pageForm = form(this.pageModel, (fieldPath) => {

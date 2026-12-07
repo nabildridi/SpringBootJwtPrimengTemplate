@@ -3,6 +3,7 @@ import {
   Component,
   input,
   model,
+  OnInit,
   signal,
   ViewEncapsulation,
 } from '@angular/core';
@@ -10,6 +11,7 @@ import {
 import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
 import { FocusRemover } from '../services/utils/focus-remover';
+import * as lod from 'lodash';
 
 @Component({
   selector: 'n-select-input',
@@ -40,7 +42,7 @@ import { FocusRemover } from '../services/utils/focus-remover';
 
         <label
           [for]="inputId"
-          class="pointer-events-none absolute inset-s-11 top-4 z-10 origin-left -translate-y-3 
+          class="pointer-events-none absolute inset-s-11 top-4 origin-left -translate-y-3 
                 scale-75 transform text-sm duration-200
                 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100
                 peer-focus:-translate-y-3 peer-focus:scale-75 text-dark dark:text-white"
@@ -62,7 +64,7 @@ import { FocusRemover } from '../services/utils/focus-remover';
       <!-- dropdown -->
       <div
         tabindex="-1"
-        class="dropdown-content w-full bg-base-100 rounded-box z-1 h-52 overflow-auto p-2 
+        class="dropdown-content w-full bg-base-100 rounded-box z-50 h-52 overflow-auto p-2 
         shadow-sm"
       >
         @for (item of sourceList(); track $index) {
@@ -89,7 +91,7 @@ import { FocusRemover } from '../services/utils/focus-remover';
     </div>
   `,
 })
-export class DaisySelectInput implements FormValueControl<string | null> {
+export class DaisySelectInput implements FormValueControl<string | null>, OnInit {
   value = model<string | null>(null);
   sourceList = input.required<any[]>();
   label = input<string>('');
@@ -100,6 +102,16 @@ export class DaisySelectInput implements FormValueControl<string | null> {
   selectedItem = signal<any>(null);
 
   inputId: string = uniqueString();
+
+  ngOnInit(): void {
+    if (this.value() != null) {
+      const self = this;
+      let itemsToFind = lod.find(this.sourceList(), function (o) {
+        return o.value === self.value();
+      });
+      this.selectedItem.set(itemsToFind);
+    }
+  }
 
   clear() {
     this.value.set(null);
