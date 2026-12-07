@@ -88,7 +88,7 @@ import * as lod from 'lodash';
             type="button"
             class="btn w-full"
             [class]="item.value == value() ? 'btn-outline btn-primary' : 'btn-ghost'"
-            (click)="onSelect(item)"
+            (click)="onSelect($event, item)"
             FocusRemover
           >
             <div class="flex flex-row justify-between w-full">
@@ -136,9 +136,10 @@ export class DaisyCountrySelectInput implements FormValueControl<string | null>,
     this.selectedItem.set(null);
   }
 
-  onSelect(item: any) {
+  onSelect(event: Event, item: any) {
     this.value.set(item.value);
     this.selectedItem.set(item);
+    (event.target as HTMLElement).scrollTo();
   }
 
   search() {
