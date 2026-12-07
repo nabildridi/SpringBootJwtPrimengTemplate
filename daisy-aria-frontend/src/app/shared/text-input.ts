@@ -26,7 +26,7 @@ import uniqueString from '../services/utils/unique-string';
 
       <label
         [for]="inputId"
-        class="pointer-events-none absolute inset-s-11 top-4 z-10 origin-left 
+        class="pointer-events-none absolute inset-s-11 top-4 origin-left 
               -translate-y-3 scale-75 transform text-sm duration-200
              peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100
              peer-focus:-translate-y-3 peer-focus:scale-75 text-dark dark:text-white"
