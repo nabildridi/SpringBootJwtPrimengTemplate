@@ -13,6 +13,7 @@ import { environment } from '../../environments/environment';
 import uniqueString from '../services/utils/unique-string';
 import { CountriesService } from '../services/countries/countries-service';
 import { FocusRemover } from '../services/utils/focus-remover';
+import * as lod from 'lodash';
 
 @Component({
   selector: 'n-country-select-input',
@@ -67,9 +68,21 @@ import { FocusRemover } from '../services/utils/focus-remover';
       <!-- dropdown -->
       <div
         tabindex="-1"
-        class="dropdown-content w-full bg-base-100 rounded-box z-50 h-52 overflow-auto p-2 
+        class="dropdown-content flex-col w-full bg-base-100 rounded-box z-50 max-h-52 overflow-auto p-2 
         shadow-sm"
       >
+        <div class="input w-full mb-2">
+          <i class="bx bx-search text-base-content"></i>
+          <input
+            type="text"
+            placeholder="Rechercher"
+            [value]="filter"
+            (input)="filter = $event.target.value"
+            (keyup)="search()"
+          />
+          <i class="bx bx-x cursor-pointer" (click)="resetSearch()"></i>
+        </div>
+
         @for (item of countries(); track $index) {
           <button
             type="button"
@@ -106,6 +119,8 @@ export class DaisyCountrySelectInput implements FormValueControl<string | null>,
   selectedItem = signal<any>(null);
   inputId: string = uniqueString();
 
+  filter: string | null = null;
+
   constructor(private countriesService: CountriesService) {
     this.countries.set(environment.countries);
   }
@@ -124,5 +139,27 @@ export class DaisyCountrySelectInput implements FormValueControl<string | null>,
   onSelect(item: any) {
     this.value.set(item.value);
     this.selectedItem.set(item);
+  }
+
+  search() {
+    if (this.filter != null && this.filter.length > 0) {
+      this.filterList(this.filter);
+    } else {
+      this.countries.set(environment.countries);
+    }
+  }
+
+  filterList(toSearch: string) {
+    this.countries.set(environment.countries);
+    this.countries.set(
+      lod.filter(this.countries(), function (o) {
+        return o.label.toLowerCase().includes(toSearch);
+      }),
+    );
+  }
+
+  resetSearch() {
+    this.countries.set(environment.countries);
+    this.filter = null;
   }
 }

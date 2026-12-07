@@ -64,10 +64,22 @@ import * as lod from 'lodash';
       <!-- dropdown -->
       <div
         tabindex="-1"
-        class="dropdown-content w-full bg-base-100 rounded-box z-50 h-52 overflow-auto p-2 
+        class="dropdown-content flex-col w-full bg-base-100 rounded-box z-50 max-h-52 overflow-auto p-2 
         shadow-sm"
       >
-        @for (item of sourceList(); track $index) {
+        <div class="input w-full mb-2">
+          <i class="bx bx-search text-base-content"></i>
+          <input
+            type="text"
+            placeholder="Rechercher"
+            [value]="filter"
+            (input)="filter = $event.target.value"
+            (keyup)="search()"
+          />
+          <i class="bx bx-x cursor-pointer" (click)="resetSearch()"></i>
+        </div>
+
+        @for (item of displayList(); track $index) {
           <button
             type="button"
             class="btn w-full"
@@ -102,15 +114,15 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
   selectedItem = signal<any>(null);
 
   inputId: string = uniqueString();
+  displayList = signal<any[]>([]);
+  filter: string | null = null;
 
   ngOnInit(): void {
     if (this.value() != null) {
-      const self = this;
-      let itemsToFind = lod.find(this.sourceList(), function (o) {
-        return o.value === self.value();
-      });
+      let itemsToFind = lod.find(this.sourceList(), { value: this.value() });
       this.selectedItem.set(itemsToFind);
     }
+    this.displayList.set(this.sourceList());
   }
 
   clear() {
@@ -121,5 +133,26 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
   onSelect(item: any) {
     this.value.set(item.value);
     this.selectedItem.set(item);
+  }
+
+  search() {
+    if (this.filter != null && this.filter.length > 0) {
+      this.filterList(this.filter);
+    } else {
+      this.displayList.set(this.sourceList());
+    }
+  }
+
+  filterList(toSearch: string) {
+    this.displayList.set(
+      lod.filter(this.sourceList(), function (o) {
+        return o.label.toLowerCase().includes(toSearch);
+      }),
+    );
+  }
+
+  resetSearch() {
+    this.displayList.set(this.sourceList());
+    this.filter = null;
   }
 }
