@@ -11,6 +11,7 @@
 @import '../public/css/overlay-prebuilt.css';
 @import '../public/css/date-picker-aria.css';
 @import '../public/css/tabler-flags.min.css';
+@import '../public/css/default.css';
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));

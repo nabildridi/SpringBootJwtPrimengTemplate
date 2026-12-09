@@ -46,6 +46,10 @@
     </div>
   </n-collapse>
 
+  <n-collapse title="Description">
+    <angular-editor [formField]="pageForm.description" [config]="editorConfig"></angular-editor>
+  </n-collapse>
+
   <div class="mt-8">
     <n-file-input
       [formField]="pageForm.logo"

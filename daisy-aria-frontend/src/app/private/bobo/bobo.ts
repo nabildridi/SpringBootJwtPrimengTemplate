@@ -27,6 +27,7 @@ import { DaisyToggleInput } from '../../shared/toggle-input';
 import { DaisySelectInput } from '../../shared/select-input';
 import { DialogService } from '../../services/dialog/dialog.service';
 import { DaisyContentModal } from '../daisy-content-modal/daisy-content-modal';
+import { AngularEditorConfig, AngularEditorModule } from '@kolkov/angular-editor';
 
 interface pageData {
   username: string;
@@ -43,6 +44,7 @@ interface pageData {
   glucose: number | null;
   toggleMark: boolean;
   selectValue: string | null;
+  description: string | null;
 }
 
 @Component({
@@ -66,12 +68,54 @@ interface pageData {
     DaisyCollapse,
     DaisyToggleInput,
     DaisySelectInput,
+    AngularEditorModule,
   ],
   selector: 'app-bobo',
   styleUrl: './bobo.css',
   templateUrl: './bobo.html',
 })
 export class Bobo {
+  editorConfig: AngularEditorConfig = {
+    editable: true,
+    spellcheck: true,
+    height: 'auto',
+    minHeight: '100px',
+    maxHeight: 'auto',
+    width: 'auto',
+    minWidth: '0',
+    translate: 'yes',
+    enableToolbar: true,
+    showToolbar: true,
+    placeholder: 'Enter text here...',
+    defaultParagraphSeparator: '',
+    defaultFontName: '',
+    defaultFontSize: '',
+    fonts: [
+      { class: 'arial', name: 'Arial' },
+      { class: 'times-new-roman', name: 'Times New Roman' },
+      { class: 'calibri', name: 'Calibri' },
+      { class: 'comic-sans-ms', name: 'Comic Sans MS' },
+    ],
+    customClasses: [
+      {
+        name: 'quote',
+        class: 'quote',
+      },
+      {
+        name: 'redText',
+        class: 'redText',
+      },
+      {
+        name: 'titleText',
+        class: 'titleText',
+        tag: 'h1',
+      },
+    ],
+    sanitize: true,
+    toolbarPosition: 'top',
+    toolbarHiddenButtons: [['bold', 'italic'], ['fontSize']],
+  };
+
   pageModel = signal<pageData>({
     username: '',
     password: '',
@@ -87,6 +131,7 @@ export class Bobo {
     glucose: null,
     toggleMark: false,
     selectValue: 'val8',
+    description: null,
   });
 
   pageForm = form(this.pageModel, (fieldPath) => {
@@ -102,6 +147,7 @@ export class Bobo {
     required(fieldPath.makeDate);
     required(fieldPath.glucose);
     required(fieldPath.selectValue);
+    required(fieldPath.description);
   });
 
   countries: any[] = [];
