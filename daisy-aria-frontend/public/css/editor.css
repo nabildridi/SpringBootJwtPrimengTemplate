@@ -8,8 +8,8 @@
   --ae-text-area-border-radius: 0;
   --ae-focus-outline-color: #afaeae auto 1px;
   --ae-toolbar-padding: 1px;
-  --ae-toolbar-bg-color: #f5f5f5;
-  --ae-toolbar-border-radius: 1px solid #ddd;
+  --ae-toolbar-bg-color: var(--color-base-300);
+  --ae-toolbar-border-radius: 1px solid var(--color-base-300);
   --ae-button-bg-color: white;
   --ae-button-border: 1px solid #afaeae;
   --ae-button-radius: 5px;
