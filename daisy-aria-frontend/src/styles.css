@@ -19,14 +19,14 @@
 /* outfit-regular - latin */
 @font-face {
   font-display: swap;
-  font-family: 'Outfit';
+  font-family: '"YouTube Marquee"';
   font-style: normal;
   font-weight: 400;
-  src: url(../public/fonts/outfit-v15-latin-regular.woff2) format('woff2');
+  src: url(../public/fonts/youtube-marquee.woff2) format('woff2');
 }
 
 * {
-  font-family: 'Outfit';
+  font-family: '"YouTube Marquee"';
   @apply antialiased;
 }
 
