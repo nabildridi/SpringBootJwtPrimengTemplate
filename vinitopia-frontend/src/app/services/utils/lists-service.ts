@@ -1,8 +1,8 @@
 import { inject, Injectable, Service } from '@angular/core';
 import * as lod from 'lodash';
-import { ConfigurationService } from './configuration-service';
+import { ConfigurationService } from '../configuration/configuration-service';
 import { HttpTopics } from '../../enums/http-topics';
-import { DropdownService } from '../utils/dropdown-service';
+import { DropdownService } from './dropdown-service';
 import { AppHttpService } from '../http/app-http.service';
 import { StorageService } from '../storage/storage-service';
 import { Observable } from 'rxjs';

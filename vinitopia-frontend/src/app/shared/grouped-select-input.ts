@@ -15,7 +15,7 @@ import uniqueString from '../services/utils/unique-string';
 import * as lod from 'lodash';
 import { Overlay, OverlayModule } from '@angular/cdk/overlay';
 import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
-import { ListsService } from '../services/configuration/lists-service';
+import { ListsService } from '../services/utils/lists-service';
 
 @Component({
   selector: 'n-grouped-select',

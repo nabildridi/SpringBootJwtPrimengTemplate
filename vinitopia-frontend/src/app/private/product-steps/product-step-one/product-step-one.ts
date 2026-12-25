@@ -1,7 +1,7 @@
 import { Component, computed, input, OnInit, signal, WritableSignal } from '@angular/core';
 import { FieldTree, form, FormField } from '@angular/forms/signals';
 import { Produit } from '../../../model/produit';
-import { ListsService } from '../../../services/configuration/lists-service';
+import { ListsService } from '../../../services/utils/lists-service';
 import { FormsModule } from '@angular/forms';
 import { IntervenantClass } from '../../../model/intervenant';
 import { DaisyCollapse } from '../../../shared/styled-collapse';
