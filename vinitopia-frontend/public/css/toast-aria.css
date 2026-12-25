@@ -1,0 +1,38 @@
+.app-toast-viewport {
+  @apply fixed w-96 right-4 top-4 z-50 flex flex-col gap-2.5 m-0 pointer-events-none;
+}
+
+.app-toast-viewport [forToast] {
+  @apply relative gap-1 flex flex-col pointer-events-auto animate-[toast-in_0.24s_ease-in-out];
+}
+
+.toast-info {
+  @apply alert alert-vertical sm:alert-horizontal alert-soft alert-info;
+}
+.toast-success {
+  @apply alert alert-vertical sm:alert-horizontal alert-soft alert-success;
+}
+.toast-warning {
+  @apply alert alert-vertical sm:alert-horizontal alert-soft alert-warning;
+}
+.toast-error {
+  @apply alert alert-vertical sm:alert-horizontal alert-soft alert-error;
+}
+
+[forToast].toast-out {
+  @apply animate-[toast-out_200ms_ease_forwards];
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}

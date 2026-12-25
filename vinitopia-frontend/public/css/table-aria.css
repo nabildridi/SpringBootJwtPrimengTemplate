@@ -1,0 +1,42 @@
+.tbl {
+  @apply block w-full;
+}
+
+.tbl-row {
+  @apply flex flex-row w-full bg-base-100;
+}
+
+.tbl-head {
+  @apply bg-info font-bold;
+}
+
+.tbl-cell {
+  @apply w-full border-b outline-none border-base-300 pt-2 pb-2 pl-2;
+}
+
+.tbl-row:not(.tbl-head) {
+  @apply hover:bg-base-200;
+}
+
+.tbl-sort {
+  @apply cursor-pointer select-none outline-none;
+}
+
+.tbl-sort:focus-visible {
+  @apply outline-2 outline-accent -outline-offset-2;
+}
+
+.tbl-sort::after {
+  font-family: 'boxicons';
+  @apply content-['__\f154'];
+}
+
+.tbl-sort[data-sorted='ascending']::after {
+  font-family: 'boxicons';
+  @apply content-['__\f1b1'];
+}
+
+.tbl-sort[data-sorted='descending']::after {
+  font-family: 'boxicons';
+  @apply content-['__\f141'];
+}

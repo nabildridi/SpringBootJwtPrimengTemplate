@@ -1,0 +1,120 @@
+<button class="btn btn-success" (click)="showToastSuccess()">toast</button>
+<button class="btn btn-error" (click)="showToastError()">toast</button>
+
+<form (submit)="submitLogin($event)" class="space-y-8 mt-8">
+  <n-collapse title="Informations">
+    <div>
+      <n-text-input
+        [formField]="pageForm.username"
+        label="username"
+        type="text"
+        icon="user"
+      ></n-text-input>
+    </div>
+
+    <div>
+      <n-password-input [formField]="pageForm.password" label="Mot de passe"></n-password-input>
+    </div>
+
+    <div>
+      <n-country-select-input [formField]="pageForm.country" label="Pays"></n-country-select-input>
+    </div>
+
+    <div>
+      <n-password-generator
+        [formField]="pageForm.generated"
+        label="Generator"
+      ></n-password-generator>
+    </div>
+
+    <div>
+      <n-toggle-input
+        [formField]="pageForm.toggleMark"
+        label="In prod"
+        color="toggle-primary"
+        size="toggle-md"
+      ></n-toggle-input>
+    </div>
+
+    <div>
+      <n-select-input
+        [formField]="pageForm.selectValue"
+        label="Single select"
+        [items]="colorsList"
+        icon="scan"
+      ></n-select-input>
+    </div>
+  </n-collapse>
+
+  <n-collapse title="Description">
+    <angular-editor [formField]="pageForm.description" [config]="editorConfig"></angular-editor>
+  </n-collapse>
+
+  <div class="mt-8">
+    <n-file-input
+      [formField]="pageForm.logo"
+      label="Choisir une image pour logo"
+      icon="user"
+    ></n-file-input>
+  </div>
+
+  <div>
+    <n-image-checkox
+      [formField]="pageForm.imagesPicks"
+      [sourceList]="sourceList"
+      label="Choisir une marque"
+    ></n-image-checkox>
+  </div>
+
+  <div>
+    <n-pick-list
+      [listItems]="colorsList"
+      [formField]="pageForm.pickListColors"
+      label="Choisir plusieurs Couleurs"
+    ></n-pick-list>
+  </div>
+
+  <div class="bg-base-100">
+    <n-styled-link label="this is a styled link" link="google.com"></n-styled-link>
+  </div>
+
+  <div>
+    <daisy-styled-info label="this is a styled info" icon="qr"></daisy-styled-info>
+  </div>
+
+  <div>
+    <n-multi-button-selector
+      [items]="colorsList"
+      [formField]="pageForm.colorsButtons"
+      label="Choisir plusieurs Couleurs"
+    ></n-multi-button-selector>
+  </div>
+
+  <div>
+    <n-tristate
+      [formField]="pageForm.tristate"
+      falseLabel="Non"
+      trueLabel="Oui"
+      nullLabel="Inconnu"
+    ></n-tristate>
+  </div>
+
+  <div>
+    <n-date [formField]="pageForm.makeDate" label="Date de création" icon="calendar"></n-date>
+  </div>
+
+  <div>
+    <n-number-input
+      [formField]="pageForm.glucose"
+      label="Glucose"
+      icon="dialpad"
+      [mini]="0"
+    ></n-number-input>
+  </div>
+
+  <button type="submit" [disabled]="pageForm().invalid()" class="daisy-btn">Submit</button>
+</form>
+
+<button class="btn btn-primary" (click)="openConfirm()">Open Confirm</button>
+
+<n-lighthouse thmbnail="images/thumbnail.jpg" fullSize="images/full-size.png"></n-lighthouse>

@@ -1,0 +1,978 @@
+/*!
+ * Tabler Flags v1.8.0 (https://tabler.io)
+ * Copyright 2018-2026 The Tabler Authors
+ * Copyright 2018-2026 codecalm.net Paweł Kuna
+ * Licensed under MIT (https://github.com/tabler/tabler/blob/master/LICENSE)
+ */
+.flag {
+  --tblr-flag-width: 2.5rem;
+  --tblr-flag-height: calc(var(--tblr-flag-width) / 1.25);
+  --tblr-flag-border-radius: var(--tblr-border-radius-sm);
+  --tblr-flag-box-shadow: var(--tblr-shadow-border);
+  position: relative;
+  display: inline-block;
+  width: var(--tblr-flag-width);
+  height: var(--tblr-flag-height);
+  vertical-align: bottom;
+  background: no-repeat center/cover;
+  box-shadow: var(--tblr-flag-box-shadow);
+  border-radius: var(--tblr-flag-border-radius);
+}
+.flag.flag-country-np {
+  --tblr-flag-border-radius: 0;
+  --tblr-flag-box-shadow: none;
+}
+.flag-country-abkhazia {
+  background-image: url('../images/flags/abkhazia.svg');
+}
+.flag-country-ad {
+  background-image: url('../images/flags/ad.svg');
+}
+.flag-country-ae {
+  background-image: url('../images/flags/ae.svg');
+}
+.flag-country-af {
+  background-image: url('../images/flags/af.svg');
+}
+.flag-country-african-union {
+  background-image: url('../images/flags/african-union.svg');
+}
+.flag-country-ag {
+  background-image: url('../images/flags/ag.svg');
+}
+.flag-country-ai {
+  background-image: url('../images/flags/ai.svg');
+}
+.flag-country-al {
+  background-image: url('../images/flags/al.svg');
+}
+.flag-country-am {
+  background-image: url('../images/flags/am.svg');
+}
+.flag-country-ao {
+  background-image: url('../images/flags/ao.svg');
+}
+.flag-country-aq {
+  background-image: url('../images/flags/aq.svg');
+}
+.flag-country-ar {
+  background-image: url('../images/flags/ar.svg');
+}
+.flag-country-arab-league {
+  background-image: url('../images/flags/arab-league.svg');
+}
+.flag-country-as {
+  background-image: url('../images/flags/as.svg');
+}
+.flag-country-asean {
+  background-image: url('../images/flags/asean.svg');
+}
+.flag-country-at {
+  background-image: url('../images/flags/at.svg');
+}
+.flag-country-au {
+  background-image: url('../images/flags/au.svg');
+}
+.flag-country-aw {
+  background-image: url('../images/flags/aw.svg');
+}
+.flag-country-ax {
+  background-image: url('../images/flags/ax.svg');
+}
+.flag-country-az {
+  background-image: url('../images/flags/az.svg');
+}
+.flag-country-ba {
+  background-image: url('../images/flags/ba.svg');
+}
+.flag-country-bb {
+  background-image: url('../images/flags/bb.svg');
+}
+.flag-country-bd {
+  background-image: url('../images/flags/bd.svg');
+}
+.flag-country-be {
+  background-image: url('../images/flags/be.svg');
+}
+.flag-country-bf {
+  background-image: url('../images/flags/bf.svg');
+}
+.flag-country-bg {
+  background-image: url('../images/flags/bg.svg');
+}
+.flag-country-bh {
+  background-image: url('../images/flags/bh.svg');
+}
+.flag-country-bi {
+  background-image: url('../images/flags/bi.svg');
+}
+.flag-country-bj {
+  background-image: url('../images/flags/bj.svg');
+}
+.flag-country-bl {
+  background-image: url('../images/flags/bl.svg');
+}
+.flag-country-bm {
+  background-image: url('../images/flags/bm.svg');
+}
+.flag-country-bn {
+  background-image: url('../images/flags/bn.svg');
+}
+.flag-country-bo {
+  background-image: url('../images/flags/bo.svg');
+}
+.flag-country-bq {
+  background-image: url('../images/flags/bq.svg');
+}
+.flag-country-bq1 {
+  background-image: url('../images/flags/bq1.svg');
+}
+.flag-country-bq2 {
+  background-image: url('../images/flags/bq2.svg');
+}
+.flag-country-bq3 {
+  background-image: url('../images/flags/bq3.svg');
+}
+.flag-country-br {
+  background-image: url('../images/flags/br.svg');
+}
+.flag-country-bs {
+  background-image: url('../images/flags/bs.svg');
+}
+.flag-country-bt {
+  background-image: url('../images/flags/bt.svg');
+}
+.flag-country-bv {
+  background-image: url('../images/flags/bv.svg');
+}
+.flag-country-bw {
+  background-image: url('../images/flags/bw.svg');
+}
+.flag-country-by {
+  background-image: url('../images/flags/by.svg');
+}
+.flag-country-bz {
+  background-image: url('../images/flags/bz.svg');
+}
+.flag-country-ca {
+  background-image: url('../images/flags/ca.svg');
+}
+.flag-country-cabinda {
+  background-image: url('../images/flags/cabinda.svg');
+}
+.flag-country-cc {
+  background-image: url('../images/flags/cc.svg');
+}
+.flag-country-cd {
+  background-image: url('../images/flags/cd.svg');
+}
+.flag-country-cefta {
+  background-image: url('../images/flags/cefta.svg');
+}
+.flag-country-cf {
+  background-image: url('../images/flags/cf.svg');
+}
+.flag-country-cg {
+  background-image: url('../images/flags/cg.svg');
+}
+.flag-country-ch {
+  background-image: url('../images/flags/ch.svg');
+}
+.flag-country-chechnya {
+  background-image: url('../images/flags/chechnya.svg');
+}
+.flag-country-chequered {
+  background-image: url('../images/flags/chequered.svg');
+}
+.flag-country-ci {
+  background-image: url('../images/flags/ci.svg');
+}
+.flag-country-ck {
+  background-image: url('../images/flags/ck.svg');
+}
+.flag-country-cl {
+  background-image: url('../images/flags/cl.svg');
+}
+.flag-country-cm {
+  background-image: url('../images/flags/cm.svg');
+}
+.flag-country-cn {
+  background-image: url('../images/flags/cn.svg');
+}
+.flag-country-co {
+  background-image: url('../images/flags/co.svg');
+}
+.flag-country-commonwealth-of-independent-states {
+  background-image: url('../images/flags/commonwealth-of-independent-states.svg');
+}
+.flag-country-commonwealth-of-nations {
+  background-image: url('../images/flags/commonwealth-of-nations.svg');
+}
+.flag-country-cr {
+  background-image: url('../images/flags/cr.svg');
+}
+.flag-country-cu {
+  background-image: url('../images/flags/cu.svg');
+}
+.flag-country-cv {
+  background-image: url('../images/flags/cv.svg');
+}
+.flag-country-cw {
+  background-image: url('../images/flags/cw.svg');
+}
+.flag-country-cx {
+  background-image: url('../images/flags/cx.svg');
+}
+.flag-country-cy {
+  background-image: url('../images/flags/cy.svg');
+}
+.flag-country-cz {
+  background-image: url('../images/flags/cz.svg');
+}
+.flag-country-de {
+  background-image: url('../images/flags/de.svg');
+}
+.flag-country-dg {
+  background-image: url('../images/flags/dg.svg');
+}
+.flag-country-diver-down {
+  background-image: url('../images/flags/diver-down.svg');
+}
+.flag-country-dj {
+  background-image: url('../images/flags/dj.svg');
+}
+.flag-country-dk {
+  background-image: url('../images/flags/dk.svg');
+}
+.flag-country-dm {
+  background-image: url('../images/flags/dm.svg');
+}
+.flag-country-do {
+  background-image: url('../images/flags/do.svg');
+}
+.flag-country-dz {
+  background-image: url('../images/flags/dz.svg');
+}
+.flag-country-eac {
+  background-image: url('../images/flags/eac.svg');
+}
+.flag-country-ec {
+  background-image: url('../images/flags/ec.svg');
+}
+.flag-country-ee {
+  background-image: url('../images/flags/ee.svg');
+}
+.flag-country-eg {
+  background-image: url('../images/flags/eg.svg');
+}
+.flag-country-eh {
+  background-image: url('../images/flags/eh.svg');
+}
+.flag-country-er {
+  background-image: url('../images/flags/er.svg');
+}
+.flag-country-es {
+  background-image: url('../images/flags/es.svg');
+}
+.flag-country-es-ct {
+  background-image: url('../images/flags/es-ct.svg');
+}
+.flag-country-es-ga {
+  background-image: url('../images/flags/es-ga.svg');
+}
+.flag-country-es-pv {
+  background-image: url('../images/flags/es-pv.svg');
+}
+.flag-country-et {
+  background-image: url('../images/flags/et.svg');
+}
+.flag-country-eu {
+  background-image: url('../images/flags/eu.svg');
+}
+.flag-country-fi {
+  background-image: url('../images/flags/fi.svg');
+}
+.flag-country-fj {
+  background-image: url('../images/flags/fj.svg');
+}
+.flag-country-fk {
+  background-image: url('../images/flags/fk.svg');
+}
+.flag-country-fm {
+  background-image: url('../images/flags/fm.svg');
+}
+.flag-country-fo {
+  background-image: url('../images/flags/fo.svg');
+}
+.flag-country-fr {
+  background-image: url('../images/flags/fr.svg');
+}
+.flag-country-ga {
+  background-image: url('../images/flags/ga.svg');
+}
+.flag-country-gb {
+  background-image: url('../images/flags/gb.svg');
+}
+.flag-country-gb-eng {
+  background-image: url('../images/flags/gb-eng.svg');
+}
+.flag-country-gb-nir {
+  background-image: url('../images/flags/gb-nir.svg');
+}
+.flag-country-gb-sct {
+  background-image: url('../images/flags/gb-sct.svg');
+}
+.flag-country-gb-wls {
+  background-image: url('../images/flags/gb-wls.svg');
+}
+.flag-country-gd {
+  background-image: url('../images/flags/gd.svg');
+}
+.flag-country-ge {
+  background-image: url('../images/flags/ge.svg');
+}
+.flag-country-gf {
+  background-image: url('../images/flags/gf.svg');
+}
+.flag-country-gg {
+  background-image: url('../images/flags/gg.svg');
+}
+.flag-country-gh {
+  background-image: url('../images/flags/gh.svg');
+}
+.flag-country-gi {
+  background-image: url('../images/flags/gi.svg');
+}
+.flag-country-gl {
+  background-image: url('../images/flags/gl.svg');
+}
+.flag-country-gm {
+  background-image: url('../images/flags/gm.svg');
+}
+.flag-country-gn {
+  background-image: url('../images/flags/gn.svg');
+}
+.flag-country-gp {
+  background-image: url('../images/flags/gp.svg');
+}
+.flag-country-gq {
+  background-image: url('../images/flags/gq.svg');
+}
+.flag-country-gr {
+  background-image: url('../images/flags/gr.svg');
+}
+.flag-country-gs {
+  background-image: url('../images/flags/gs.svg');
+}
+.flag-country-gt {
+  background-image: url('../images/flags/gt.svg');
+}
+.flag-country-gu {
+  background-image: url('../images/flags/gu.svg');
+}
+.flag-country-gw {
+  background-image: url('../images/flags/gw.svg');
+}
+.flag-country-gy {
+  background-image: url('../images/flags/gy.svg');
+}
+.flag-country-hk {
+  background-image: url('../images/flags/hk.svg');
+}
+.flag-country-hm {
+  background-image: url('../images/flags/hm.svg');
+}
+.flag-country-hn {
+  background-image: url('../images/flags/hn.svg');
+}
+.flag-country-hr {
+  background-image: url('../images/flags/hr.svg');
+}
+.flag-country-ht {
+  background-image: url('../images/flags/ht.svg');
+}
+.flag-country-hu {
+  background-image: url('../images/flags/hu.svg');
+}
+.flag-country-ic {
+  background-image: url('../images/flags/ic.svg');
+}
+.flag-country-id {
+  background-image: url('../images/flags/id.svg');
+}
+.flag-country-ie {
+  background-image: url('../images/flags/ie.svg');
+}
+.flag-country-il {
+  background-image: url('../images/flags/il.svg');
+}
+.flag-country-im {
+  background-image: url('../images/flags/im.svg');
+}
+.flag-country-in {
+  background-image: url('../images/flags/in.svg');
+}
+.flag-country-io {
+  background-image: url('../images/flags/io.svg');
+}
+.flag-country-iq {
+  background-image: url('../images/flags/iq.svg');
+}
+.flag-country-ir {
+  background-image: url('../images/flags/ir.svg');
+}
+.flag-country-is {
+  background-image: url('../images/flags/is.svg');
+}
+.flag-country-it {
+  background-image: url('../images/flags/it.svg');
+}
+.flag-country-je {
+  background-image: url('../images/flags/je.svg');
+}
+.flag-country-jm {
+  background-image: url('../images/flags/jm.svg');
+}
+.flag-country-jo {
+  background-image: url('../images/flags/jo.svg');
+}
+.flag-country-jp {
+  background-image: url('../images/flags/jp.svg');
+}
+.flag-country-jubaland {
+  background-image: url('../images/flags/jubaland.svg');
+}
+.flag-country-ke {
+  background-image: url('../images/flags/ke.svg');
+}
+.flag-country-kg {
+  background-image: url('../images/flags/kg.svg');
+}
+.flag-country-kh {
+  background-image: url('../images/flags/kh.svg');
+}
+.flag-country-ki {
+  background-image: url('../images/flags/ki.svg');
+}
+.flag-country-km {
+  background-image: url('../images/flags/km.svg');
+}
+.flag-country-kn {
+  background-image: url('../images/flags/kn.svg');
+}
+.flag-country-kp {
+  background-image: url('../images/flags/kp.svg');
+}
+.flag-country-kr {
+  background-image: url('../images/flags/kr.svg');
+}
+.flag-country-kurdistan {
+  background-image: url('../images/flags/kurdistan.svg');
+}
+.flag-country-kw {
+  background-image: url('../images/flags/kw.svg');
+}
+.flag-country-ky {
+  background-image: url('../images/flags/ky.svg');
+}
+.flag-country-kz {
+  background-image: url('../images/flags/kz.svg');
+}
+.flag-country-la {
+  background-image: url('../images/flags/la.svg');
+}
+.flag-country-lb {
+  background-image: url('../images/flags/lb.svg');
+}
+.flag-country-lc {
+  background-image: url('../images/flags/lc.svg');
+}
+.flag-country-li {
+  background-image: url('../images/flags/li.svg');
+}
+.flag-country-lk {
+  background-image: url('../images/flags/lk.svg');
+}
+.flag-country-lr {
+  background-image: url('../images/flags/lr.svg');
+}
+.flag-country-ls {
+  background-image: url('../images/flags/ls.svg');
+}
+.flag-country-lt {
+  background-image: url('../images/flags/lt.svg');
+}
+.flag-country-lu {
+  background-image: url('../images/flags/lu.svg');
+}
+.flag-country-lv {
+  background-image: url('../images/flags/lv.svg');
+}
+.flag-country-ly {
+  background-image: url('../images/flags/ly.svg');
+}
+.flag-country-ma {
+  background-image: url('../images/flags/ma.svg');
+}
+.flag-country-maltese-cross {
+  background-image: url('../images/flags/maltese-cross.svg');
+}
+.flag-country-mc {
+  background-image: url('../images/flags/mc.svg');
+}
+.flag-country-md {
+  background-image: url('../images/flags/md.svg');
+}
+.flag-country-me {
+  background-image: url('../images/flags/me.svg');
+}
+.flag-country-mercosur {
+  background-image: url('../images/flags/mercosur.svg');
+}
+.flag-country-mf {
+  background-image: url('../images/flags/mf.svg');
+}
+.flag-country-mg {
+  background-image: url('../images/flags/mg.svg');
+}
+.flag-country-mh {
+  background-image: url('../images/flags/mh.svg');
+}
+.flag-country-mk {
+  background-image: url('../images/flags/mk.svg');
+}
+.flag-country-ml {
+  background-image: url('../images/flags/ml.svg');
+}
+.flag-country-mm {
+  background-image: url('../images/flags/mm.svg');
+}
+.flag-country-mn {
+  background-image: url('../images/flags/mn.svg');
+}
+.flag-country-mo {
+  background-image: url('../images/flags/mo.svg');
+}
+.flag-country-mp {
+  background-image: url('../images/flags/mp.svg');
+}
+.flag-country-mq {
+  background-image: url('../images/flags/mq.svg');
+}
+.flag-country-mr {
+  background-image: url('../images/flags/mr.svg');
+}
+.flag-country-ms {
+  background-image: url('../images/flags/ms.svg');
+}
+.flag-country-mt {
+  background-image: url('../images/flags/mt.svg');
+}
+.flag-country-mu {
+  background-image: url('../images/flags/mu.svg');
+}
+.flag-country-mv {
+  background-image: url('../images/flags/mv.svg');
+}
+.flag-country-mw {
+  background-image: url('../images/flags/mw.svg');
+}
+.flag-country-mx {
+  background-image: url('../images/flags/mx.svg');
+}
+.flag-country-my {
+  background-image: url('../images/flags/my.svg');
+}
+.flag-country-mz {
+  background-image: url('../images/flags/mz.svg');
+}
+.flag-country-na {
+  background-image: url('../images/flags/na.svg');
+}
+.flag-country-nato {
+  background-image: url('../images/flags/nato.svg');
+}
+.flag-country-nc {
+  background-image: url('../images/flags/nc.svg');
+}
+.flag-country-ne {
+  background-image: url('../images/flags/ne.svg');
+}
+.flag-country-nf {
+  background-image: url('../images/flags/nf.svg');
+}
+.flag-country-ng {
+  background-image: url('../images/flags/ng.svg');
+}
+.flag-country-ni {
+  background-image: url('../images/flags/ni.svg');
+}
+.flag-country-nl {
+  background-image: url('../images/flags/nl.svg');
+}
+.flag-country-no {
+  background-image: url('../images/flags/no.svg');
+}
+.flag-country-nordic-council {
+  background-image: url('../images/flags/nordic-council.svg');
+}
+.flag-country-northern-cyprus {
+  background-image: url('../images/flags/northern-cyprus.svg');
+}
+.flag-country-np {
+  background-image: url('../images/flags/np.svg');
+}
+.flag-country-nr {
+  background-image: url('../images/flags/nr.svg');
+}
+.flag-country-nu {
+  background-image: url('../images/flags/nu.svg');
+}
+.flag-country-nz {
+  background-image: url('../images/flags/nz.svg');
+}
+.flag-country-olympic {
+  background-image: url('../images/flags/olympic.svg');
+}
+.flag-country-om {
+  background-image: url('../images/flags/om.svg');
+}
+.flag-country-pa {
+  background-image: url('../images/flags/pa.svg');
+}
+.flag-country-paneuropean-union {
+  background-image: url('../images/flags/paneuropean-union.svg');
+}
+.flag-country-paraolympic {
+  background-image: url('../images/flags/paraolympic.svg');
+}
+.flag-country-pc {
+  background-image: url('../images/flags/pc.svg');
+}
+.flag-country-pe {
+  background-image: url('../images/flags/pe.svg');
+}
+.flag-country-pf {
+  background-image: url('../images/flags/pf.svg');
+}
+.flag-country-pg {
+  background-image: url('../images/flags/pg.svg');
+}
+.flag-country-ph {
+  background-image: url('../images/flags/ph.svg');
+}
+.flag-country-pirate {
+  background-image: url('../images/flags/pirate.svg');
+}
+.flag-country-pk {
+  background-image: url('../images/flags/pk.svg');
+}
+.flag-country-pl {
+  background-image: url('../images/flags/pl.svg');
+}
+.flag-country-pm {
+  background-image: url('../images/flags/pm.svg');
+}
+.flag-country-pn {
+  background-image: url('../images/flags/pn.svg');
+}
+.flag-country-pr {
+  background-image: url('../images/flags/pr.svg');
+}
+.flag-country-ps {
+  background-image: url('../images/flags/ps.svg');
+}
+.flag-country-pt {
+  background-image: url('../images/flags/pt.svg');
+}
+.flag-country-pw {
+  background-image: url('../images/flags/pw.svg');
+}
+.flag-country-py {
+  background-image: url('../images/flags/py.svg');
+}
+.flag-country-qa {
+  background-image: url('../images/flags/qa.svg');
+}
+.flag-country-rainbow {
+  background-image: url('../images/flags/rainbow.svg');
+}
+.flag-country-re {
+  background-image: url('../images/flags/re.svg');
+}
+.flag-country-red-crescent {
+  background-image: url('../images/flags/red-crescent.svg');
+}
+.flag-country-red-cross {
+  background-image: url('../images/flags/red-cross.svg');
+}
+.flag-country-ro {
+  background-image: url('../images/flags/ro.svg');
+}
+.flag-country-rs {
+  background-image: url('../images/flags/rs.svg');
+}
+.flag-country-ru {
+  background-image: url('../images/flags/ru.svg');
+}
+.flag-country-rw {
+  background-image: url('../images/flags/rw.svg');
+}
+.flag-country-sa {
+  background-image: url('../images/flags/sa.svg');
+}
+.flag-country-sb {
+  background-image: url('../images/flags/sb.svg');
+}
+.flag-country-sc {
+  background-image: url('../images/flags/sc.svg');
+}
+.flag-country-sd {
+  background-image: url('../images/flags/sd.svg');
+}
+.flag-country-se {
+  background-image: url('../images/flags/se.svg');
+}
+.flag-country-sealand {
+  background-image: url('../images/flags/sealand.svg');
+}
+.flag-country-semaphore-signal {
+  background-image: url('../images/flags/semaphore-signal.svg');
+}
+.flag-country-sg {
+  background-image: url('../images/flags/sg.svg');
+}
+.flag-country-sh {
+  background-image: url('../images/flags/sh.svg');
+}
+.flag-country-sh-ac {
+  background-image: url('../images/flags/sh-ac.svg');
+}
+.flag-country-sh-hl {
+  background-image: url('../images/flags/sh-hl.svg');
+}
+.flag-country-sh-ta {
+  background-image: url('../images/flags/sh-ta.svg');
+}
+.flag-country-si {
+  background-image: url('../images/flags/si.svg');
+}
+.flag-country-sj {
+  background-image: url('../images/flags/sj.svg');
+}
+.flag-country-sk {
+  background-image: url('../images/flags/sk.svg');
+}
+.flag-country-sl {
+  background-image: url('../images/flags/sl.svg');
+}
+.flag-country-sm {
+  background-image: url('../images/flags/sm.svg');
+}
+.flag-country-sn {
+  background-image: url('../images/flags/sn.svg');
+}
+.flag-country-so {
+  background-image: url('../images/flags/so.svg');
+}
+.flag-country-somaliland {
+  background-image: url('../images/flags/somaliland.svg');
+}
+.flag-country-south-american-union {
+  background-image: url('../images/flags/south-american-union.svg');
+}
+.flag-country-south-ossetia {
+  background-image: url('../images/flags/south-ossetia.svg');
+}
+.flag-country-sr {
+  background-image: url('../images/flags/sr.svg');
+}
+.flag-country-ss {
+  background-image: url('../images/flags/ss.svg');
+}
+.flag-country-st {
+  background-image: url('../images/flags/st.svg');
+}
+.flag-country-sv {
+  background-image: url('../images/flags/sv.svg');
+}
+.flag-country-sx {
+  background-image: url('../images/flags/sx.svg');
+}
+.flag-country-sy {
+  background-image: url('../images/flags/sy.svg');
+}
+.flag-country-sz {
+  background-image: url('../images/flags/sz.svg');
+}
+.flag-country-tatarstan {
+  background-image: url('../images/flags/tatarstan.svg');
+}
+.flag-country-tc {
+  background-image: url('../images/flags/tc.svg');
+}
+.flag-country-td {
+  background-image: url('../images/flags/td.svg');
+}
+.flag-country-tf {
+  background-image: url('../images/flags/tf.svg');
+}
+.flag-country-tg {
+  background-image: url('../images/flags/tg.svg');
+}
+.flag-country-th {
+  background-image: url('../images/flags/th.svg');
+}
+.flag-country-tibet {
+  background-image: url('../images/flags/tibet.svg');
+}
+.flag-country-tj {
+  background-image: url('../images/flags/tj.svg');
+}
+.flag-country-tk {
+  background-image: url('../images/flags/tk.svg');
+}
+.flag-country-tl {
+  background-image: url('../images/flags/tl.svg');
+}
+.flag-country-tm {
+  background-image: url('../images/flags/tm.svg');
+}
+.flag-country-tn {
+  background-image: url('../images/flags/tn.svg');
+}
+.flag-country-to {
+  background-image: url('../images/flags/to.svg');
+}
+.flag-country-tr {
+  background-image: url('../images/flags/tr.svg');
+}
+.flag-country-transnistria {
+  background-image: url('../images/flags/transnistria.svg');
+}
+.flag-country-tt {
+  background-image: url('../images/flags/tt.svg');
+}
+.flag-country-turkic-states {
+  background-image: url('../images/flags/turkic-states.svg');
+}
+.flag-country-tv {
+  background-image: url('../images/flags/tv.svg');
+}
+.flag-country-tw {
+  background-image: url('../images/flags/tw.svg');
+}
+.flag-country-tz {
+  background-image: url('../images/flags/tz.svg');
+}
+.flag-country-ua {
+  background-image: url('../images/flags/ua.svg');
+}
+.flag-country-ug {
+  background-image: url('../images/flags/ug.svg');
+}
+.flag-country-um {
+  background-image: url('../images/flags/um.svg');
+}
+.flag-country-un {
+  background-image: url('../images/flags/un.svg');
+}
+.flag-country-unknown {
+  background-image: url('../images/flags/unknown.svg');
+}
+.flag-country-us {
+  background-image: url('../images/flags/us.svg');
+}
+.flag-country-uy {
+  background-image: url('../images/flags/uy.svg');
+}
+.flag-country-uz {
+  background-image: url('../images/flags/uz.svg');
+}
+.flag-country-va {
+  background-image: url('../images/flags/va.svg');
+}
+.flag-country-vc {
+  background-image: url('../images/flags/vc.svg');
+}
+.flag-country-ve {
+  background-image: url('../images/flags/ve.svg');
+}
+.flag-country-vg {
+  background-image: url('../images/flags/vg.svg');
+}
+.flag-country-vi {
+  background-image: url('../images/flags/vi.svg');
+}
+.flag-country-vn {
+  background-image: url('../images/flags/vn.svg');
+}
+.flag-country-vu {
+  background-image: url('../images/flags/vu.svg');
+}
+.flag-country-wf {
+  background-image: url('../images/flags/wf.svg');
+}
+.flag-country-ws {
+  background-image: url('../images/flags/ws.svg');
+}
+.flag-country-xk {
+  background-image: url('../images/flags/xk.svg');
+}
+.flag-country-ye {
+  background-image: url('../images/flags/ye.svg');
+}
+.flag-country-yt {
+  background-image: url('../images/flags/yt.svg');
+}
+.flag-country-za {
+  background-image: url('../images/flags/za.svg');
+}
+.flag-country-zm {
+  background-image: url('../images/flags/zm.svg');
+}
+.flag-country-zw {
+  background-image: url('../images/flags/zw.svg');
+}
+.flag-country-afrun {
+  background-image: url('../images/flags/afrun.svg');
+}
+.flag-country-bq-bo {
+  background-image: url('../images/flags/bq-bo.svg');
+}
+.flag-country-bq-sa {
+  background-image: url('../images/flags/bq-sa.svg');
+}
+.flag-country-bq-se {
+  background-image: url('../images/flags/bq-se.svg');
+}
+.flag-country-kn-sk {
+  background-image: url('../images/flags/kn-sk.svg');
+}
+.flag-country-unasur {
+  background-image: url('../images/flags/unasur.svg');
+}
+.flag-xxs {
+  --tblr-flag-width: 1rem;
+  --tblr-flag-border-radius: 2px;
+}
+.flag-xs {
+  --tblr-flag-width: 1.25rem;
+  --tblr-flag-border-radius: 2px;
+}
+.flag-sm {
+  --tblr-flag-width: 2rem;
+}
+.flag-md {
+  --tblr-flag-width: 2.5rem;
+}
+.flag-lg {
+  --tblr-flag-width: 3rem;
+}
+.flag-xl {
+  --tblr-flag-width: 5rem;
+}
+.flag-2xl {
+  --tblr-flag-width: 7rem;
+}
+/*# sourceMappingURL=tabler-flags.min.css.map */

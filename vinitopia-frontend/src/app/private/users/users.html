@@ -1,0 +1,10 @@
+<n-table
+  [data]="data()"
+  [pageSize]="15"
+  [totalRows]="totalRows()"
+  [columns]="columns"
+  (onUpdate)="sendRequest($event)"
+  [actions]="actions"
+  (onAction)="onAction($event)"
+>
+</n-table>

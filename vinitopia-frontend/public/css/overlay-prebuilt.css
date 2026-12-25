@@ -1,0 +1,81 @@
+.cdk-overlay-container,
+.cdk-global-overlay-wrapper {
+  @apply top-0 left-0 h-full w-full;
+}
+
+.cdk-overlay-container {
+  @apply fixed z-1000;
+}
+.cdk-overlay-container:empty {
+  @apply hidden;
+}
+
+.cdk-global-overlay-wrapper {
+  @apply flex absolute z-1000;
+}
+
+.cdk-overlay-pane {
+  @apply absolute pointer-events-auto flex max-w-full max-h-full z-1000 box-border;
+}
+
+.cdk-overlay-backdrop {
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  @apply absolute top-0 bottom-0 left-0 right-0 pointer-events-auto opacity-0 touch-manipulation
+  z-1000;
+}
+@media (prefers-reduced-motion) {
+  .cdk-overlay-backdrop {
+    transition-duration: 1ms;
+  }
+}
+
+.cdk-overlay-backdrop-showing {
+  @apply opacity-100;
+}
+@media (forced-colors: active) {
+  .cdk-overlay-backdrop-showing {
+    opacity: 0.6;
+  }
+}
+
+.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(2px);
+}
+
+.cdk-overlay-transparent-backdrop {
+  transition:
+    visibility 1ms linear,
+    opacity 1ms linear;
+  visibility: hidden;
+  opacity: 1;
+}
+.cdk-overlay-transparent-backdrop.cdk-overlay-backdrop-showing,
+.cdk-high-contrast-active .cdk-overlay-transparent-backdrop {
+  @apply opacity-0 visible;
+}
+
+.cdk-overlay-backdrop-noop-animation {
+  @apply transition-none;
+}
+
+.cdk-overlay-connected-position-bounding-box {
+  @apply absolute flex flex-col min-w-0.5 min-h-0.5 z-1000;
+}
+
+.cdk-global-scrollblock {
+  @apply fixed w-full overflow-y-scroll;
+}
+
+.cdk-overlay-popover {
+  @apply bg-none bg-transparent border-0 p-0 outline-0 overflow-visible fixed pointer-events-none
+  whitespace-normal text-inherit no-underline w-full h-full inset-auto top-0 left-0;
+}
+.cdk-overlay-popover::backdrop {
+  @apply hidden;
+}
+.cdk-overlay-popover .cdk-overlay-backdrop {
+  @apply fixed z-auto;
+}

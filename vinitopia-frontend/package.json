@@ -1,0 +1,46 @@
+{
+  "name": "vinitopia-frontend",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "packageManager": "npm@12.2.3",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "forty-cdk": "0.46.0",
+    "@angular/cdk": "^22.3.0",
+    "daisyui": "5.8.3",
+    "lodash": "4.18.1",
+    "@internationalized/date": "3.12.4",
+    "tw-animate-css": "1.5.0",
+    "@kolkov/angular-editor": "3.4.0",
+    "ang-jsoneditor": "6.0.0",
+    "jsoneditor": "10.4.3",
+    "angular-resize-event-package": "4.0.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@tailwindcss/postcss": "^4.1.12",
+    "jsdom": "^31.0.0",
+    "postcss": "^8.5.3",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^4.1.12",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0",
+    "@types/lodash": "4.17.27"
+  }
+}
