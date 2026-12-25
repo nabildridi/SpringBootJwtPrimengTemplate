@@ -1,111 +1,118 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   input,
   model,
   OnInit,
   signal,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 
 import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
-import { FocusRemover } from '../services/utils/focus-remover';
 import * as lod from 'lodash';
+import { Overlay, OverlayModule } from '@angular/cdk/overlay';
+import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
+import { ListsService } from '../services/configuration/lists-service';
+import { Observable } from 'rxjs';
+import { DropdownService } from '../services/utils/dropdown-service';
 
 @Component({
   selector: 'n-select-input',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [FocusRemover],
+  imports: [OverlayModule, ResizedDirective],
   template: `
-    <div class="dropdown w-full">
-      <div class="relative w-full ">
-        <span class="pointer-events-none absolute inset-y-0 inset-s-0 flex items-center ps-3.5">
-          <i [class]="'bx bx-' + icon()" [ariaInvalid]="invalid()"></i>
-        </span>
-
-        <span
-          tabindex="0"
-          role="button"
-          [id]="inputId"
-          class="peer block h-14 w-full appearance-none rounded-md border border-base-200 
-                bg-base-100 dark:bg-base-300 px-3 ps-11 pe-11 pb-2.5 pt-6 text-sm 
-                focus:border-primary focus:outline-none focus:ring-0 hover:border-primary
-             "
-          [ariaInvalid]="invalid()"
-        >
-          @if (selectedItem() != null) {
-            {{ selectedItem().label }}
-          }
-        </span>
-
-        <label
-          [for]="inputId"
-          class="pointer-events-none absolute inset-s-11 top-4 origin-left -translate-y-3 
-                scale-75 transform text-sm duration-200
-                peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100
-                peer-focus:-translate-y-3 peer-focus:scale-75 text-dark dark:text-white"
-          [class.requ]="required()"
-          >{{ label() }}
-        </label>
-
-        <span
-          class="cursor-pointer  absolute inset-y-0 inset-e-0 flex items-center pe-3.5 
-                      space-x-2"
-        >
-          @if (value() != null) {
-            <i class="bx bx-x cursor-pointer" (click)="clear()"></i>
-          }
-          <i class="bx bx-chevron-down"></i>
-        </span>
-      </div>
+    <div class="w-full" (resized)="onResized($event)">
+      <button
+        type="button"
+        class="w-full h-14 group relative rounded-md border border-base-200
+             bg-white dark:bg-base-300
+             pr-2 pl-2 
+             focus:border-primary hover:border-primary"
+        (click)="isOpen.update((isOpen) => !isOpen)"
+        cdkOverlayOrigin
+        #origin="cdkOverlayOrigin"
+        [ariaInvalid]="invalid()"
+      >
+        <div class="relative z-10 flex items-center gap-2">
+          <div class="p-1">
+            <i [class]="'bx bx-' + icon()"></i>
+          </div>
+          <div class="flex-1 text-left">
+            <p class="text-xs text-dark dark:text-white" [class.requ]="required()">{{ label() }}</p>
+            <p class="text-lg">
+              @if (selectedItem() != null) {
+                {{ selectedItem().label }}
+              }
+            </p>
+          </div>
+          <div class="space-x-2">
+            @if (value() != null) {
+              <i class="bx bx-x cursor-pointer" (click)="clear()"></i>
+            }
+            <i [class]="isOpen() ? 'bx bx-chevron-up' : 'bx bx-chevron-down'"></i>
+          </div>
+        </div>
+      </button>
 
       <!-- dropdown -->
-      <div
-        tabindex="-1"
-        class="dropdown-content flex-col w-full bg-base-100 rounded-box z-50 max-h-52 overflow-auto p-2 
-        shadow-sm"
+      <ng-template
+        cdkConnectedOverlay
+        [cdkConnectedOverlayOrigin]="origin"
+        [cdkConnectedOverlayOpen]="isOpen()"
+        (detach)="isOpen.set(false)"
+        [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
+        (overlayOutsideClick)="isOpen.set(false)"
       >
-        <div class="input w-full mb-2">
-          <i class="bx bx-search text-base-content"></i>
-          <input
-            type="text"
-            placeholder="Rechercher"
-            [value]="filter"
-            (input)="filter = $event.target.value"
-            (keyup)="search()"
-          />
-          <i class="bx bx-x cursor-pointer" (click)="resetSearch()"></i>
-        </div>
+        <div
+          class="flex flex-col bg-base-100 rounded-box max-h-52 overflow-auto p-2 
+        shadow-sm"
+          [style.width]="overlayWidth() + 'px'"
+        >
+          <div class="input w-full mb-2">
+            <i class="bx bx-search text-base-content"></i>
+            <input
+              type="text"
+              placeholder="Rechercher"
+              [value]="filter"
+              (input)="filter = $event.target.value"
+              (keyup)="search()"
+            />
+            <i class="bx bx-x cursor-pointer" (click)="resetSearch()"></i>
+          </div>
 
-        @for (item of displayList(); track $index) {
-          <button
-            type="button"
-            class="btn w-full"
-            [class]="item.value == value() ? 'btn-outline btn-primary' : 'btn-ghost'"
-            (click)="onSelect($event, item)"
-            FocusRemover
-          >
-            <div class="flex flex-row justify-between w-full">
-              <div class="flex items-center">
-                <span>{{ item.label }}</span>
+          @for (item of displayList(); track $index) {
+            <button
+              type="button"
+              class="btn w-full"
+              [class]="item.value == value() ? 'btn-outline btn-primary' : 'btn-ghost'"
+              (click)="onSelect($event, item)"
+            >
+              <div class="flex flex-row justify-between w-full">
+                <div class="flex items-center">
+                  <span>{{ item.label }}</span>
+                </div>
+                <div class="flex items-center">
+                  @if (item.value == value()) {
+                    <i class="bx bx-check"></i>
+                  }
+                </div>
               </div>
-              <div class="flex items-center">
-                @if (item.value == value()) {
-                  <i class="bx bx-check"></i>
-                }
-              </div>
-            </div>
-          </button>
-        }
-      </div>
+            </button>
+          }
+        </div>
+      </ng-template>
     </div>
   `,
 })
 export class DaisySelectInput implements FormValueControl<string | null>, OnInit {
   value = model<string | null>(null);
-  sourceList = input.required<any[]>();
+  items = input<any[] | null>(null);
+  listId = input<string | null>(null);
+  observable = input<Observable<any> | null>(null);
   label = input<string>('');
   icon = input<string | null>(null);
   invalid = input<boolean>(false);
@@ -114,10 +121,47 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
   selectedItem = signal<any>(null);
 
   inputId: string = uniqueString();
+  sourceList = signal<any[]>([]);
   displayList = signal<any[]>([]);
   filter: string | null = null;
 
+  isOpen = signal(false);
+  overlayWidth = signal<number>(0);
+
+  scrollStrategy;
+
+  constructor(
+    private listsService: ListsService,
+    private dropDownService: DropdownService,
+    private overlay: Overlay,
+  ) {
+    this.scrollStrategy = this.overlay.scrollStrategies.close();
+  }
+
   ngOnInit(): void {
+    if (this.listId() != null) {
+      this.sourceList.set(this.listsService.getList(this.listId()!));
+    }
+    if (this.items() != null) {
+      this.sourceList.set(this.items()!);
+    }
+
+    if (this.observable() != null) {
+      this.observable()!.subscribe({
+        next: (result: any) => {
+          let resList = this.dropDownService.listToDropdownData(result, 'name', 'id');
+          this.sourceList.set(resList);
+
+          if (this.value() != null) {
+            let itemsToFind = lod.find(this.sourceList(), { value: this.value() });
+            this.selectedItem.set(itemsToFind);
+          }
+          this.displayList.set(this.sourceList());
+        },
+        error: (error: any) => {},
+      });
+    }
+
     if (this.value() != null) {
       let itemsToFind = lod.find(this.sourceList(), { value: this.value() });
       this.selectedItem.set(itemsToFind);
@@ -134,6 +178,7 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
     this.value.set(item.value);
     this.selectedItem.set(item);
     (event.target as HTMLElement).scrollTo();
+    this.isOpen.set(false);
   }
 
   search() {
@@ -155,5 +200,10 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
   resetSearch() {
     this.displayList.set(this.sourceList());
     this.filter = null;
+  }
+
+  onResized(event: ResizedEvent): void {
+    const { width, height } = event.newRect;
+    this.overlayWidth.set(width);
   }
 }

@@ -25,7 +25,7 @@ import {
     <span forHoverCard #card="forHoverCard" side="top">
       <div forHoverCardTrigger class="relative w-full">
         <span class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
-          <i class="bx bx-key" [ariaInvalid]="invalid()"></i>
+          <i class="bx bx-key"></i>
         </span>
 
         <input

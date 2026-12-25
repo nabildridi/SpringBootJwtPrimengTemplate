@@ -4,9 +4,9 @@ import { Component, input } from '@angular/core';
   selector: 'daisy-styled-info',
   imports: [],
   template: `
-    <div role="alert" class="alert alert-info alert-soft hover:border-2 hover:border-primary">
+    <div role="alert" class="alert alert-success">
       @if (icon()) {
-        <i [class]="'bx bx-' + icon()"></i>
+        <i [class]="'flag flag-xs flag-country-' + icon()"></i>
       }
       <span>{{ label() }}</span>
     </div>

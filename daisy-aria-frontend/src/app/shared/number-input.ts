@@ -26,7 +26,7 @@ import {
         [ariaInvalid]="invalid()"
         [id]="inputId"
         [min]="mini()"
-        [max]="maxi()"
+        [attr.max]="maxi() != null ? maxi() : null"
         [step]="1"
         placeholder=" "
         class="peer block w-full appearance-none rounded-md border border-base-200
@@ -57,7 +57,7 @@ import {
 export class DaisyNumberInput implements FormValueControl<number | null> {
   value = model<number | null>(null);
   label = input<string>('');
-  maxi = input.required<number>();
+  maxi = input<number | null>(null);
   mini = input.required<number>();
   invalid = input<boolean>(false);
   required = input<boolean>(false);

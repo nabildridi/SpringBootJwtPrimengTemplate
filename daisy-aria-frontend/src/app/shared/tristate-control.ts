@@ -13,14 +13,14 @@ export type TriState = boolean | null;
       <button
         type="button"
         class="btn join-item aria-pressed:bg-base-300 border border-info"
-        [aria-pressed]="value() === true ? 'true' : 'false'"
+        [aria-pressed]="booleanCompare(value(), true) == 0 ? 'true' : 'false'"
         (click)="setValue(true)"
       >
         <label class="flex items-center gap-2 cursor-pointer">
           <input
             type="radio"
             [name]="inputName"
-            [checked]="value() === true"
+            [checked]="booleanCompare(value(), true) == 0"
             class="appearance-none w-6 h-6 border-2 border-gray-400 rounded-full
              grid place-content-center
              before:content-[''] before:w-3 before:h-3 before:rounded-full
@@ -35,13 +35,13 @@ export type TriState = boolean | null;
       <button
         type="button"
         class="btn join-item aria-pressed:bg-base-300 border border-info"
-        [aria-pressed]="value() === false ? 'true' : 'false'"
+        [aria-pressed]="booleanCompare(value(), false) == 0 ? 'true' : 'false'"
         (click)="setValue(false)"
       >
         <label class="flex items-center gap-2 cursor-pointer">
           <input
             type="radio"
-            [checked]="value() === false"
+            [checked]="booleanCompare(value(), false) == 0"
             [name]="inputName"
             class="appearance-none w-6 h-6 border-2 border-gray-400 rounded-full
              grid place-content-center
@@ -58,13 +58,13 @@ export type TriState = boolean | null;
       <button
         type="button"
         class="btn join-item aria-pressed:bg-base-300 border border-info"
-        [aria-pressed]="value() === null ? 'true' : 'false'"
+        [aria-pressed]="value() == null ? 'true' : 'false'"
         (click)="setValue(null)"
       >
         <label class="flex items-center gap-2 cursor-pointer">
           <input
             type="radio"
-            [checked]="value() === null"
+            [checked]="value() == null"
             [name]="inputName"
             class="appearance-none w-6 h-6 border-2 border-gray-400 rounded-full
              grid place-content-center
@@ -91,4 +91,41 @@ export class DaisyTristate implements FormValueControl<TriState> {
   setValue(value: TriState) {
     this.value.update((item: TriState) => (item = value));
   }
+
+  private booleanCompare(val1: TriState, val2: boolean | null): number {
+    let a = 'null';
+    if (val1 != null) {
+      a = val1.toString();
+    }
+
+    let b = 'null';
+    if (val2 != null) {
+      b = val2.toString();
+    }
+
+    if (a === b) {
+      return 0;
+    } else if (a === 'false' && b === 'true') {
+      return -1;
+    } else if (a === 'true' && b === 'false') {
+      return 2;
+    } else {
+      return 1;
+    }
+  }
+
+  /*
+  chkStates: (boolean | undefined)[] = [undefined, false, true];
+
+  writeValue(value?: boolean): void {
+    if (value === null) {
+      value = this.chkStates[0];
+    } else {
+      if (!this.chkStates.includes(value)) {
+        throw new Error(`Value '${value?.toString() || 'undefined'}' in  MatTristateCheckboxComponent is invalid (should boolean or undefined).`);
+      }
+    }
+    this.value = value;
+  }
+    */
 }

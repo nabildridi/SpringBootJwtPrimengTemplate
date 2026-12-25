@@ -8,7 +8,7 @@ import uniqueString from '../services/utils/unique-string';
   template: `
     <div class="relative w-full">
       <span class="pointer-events-none absolute inset-y-0 inset-s-0 flex items-center ps-3.5">
-        <i [class]="'bx bx-' + icon()" [ariaInvalid]="invalid()"></i>
+        <i [class]="'bx bx-' + icon()"></i>
       </span>
 
       <input
