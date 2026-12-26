@@ -28,7 +28,8 @@
     "@kolkov/angular-editor": "3.4.0",
     "ang-jsoneditor": "6.0.0",
     "jsoneditor": "10.4.3",
-    "angular-resize-event-package": "4.0.0"
+    "angular-resize-event-package": "4.0.0",
+    "vanilla-calendar-pro": "3.4.3"
   },
   "devDependencies": {
     "@angular/build": "^22.3.2",

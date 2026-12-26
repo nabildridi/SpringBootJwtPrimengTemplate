@@ -39,7 +39,7 @@ interface pageData {
   imagesPicks: string[] | null;
   tristate: boolean | null;
   colorsButtons: string[];
-  makeDate: CalendarDate | null;
+  makeDate: Date | null;
   glucose: number | null;
   toggleMark: boolean;
   selectValue: string | null;
@@ -94,7 +94,7 @@ export class Bobo {
     imagesPicks: ['val1', 'val2'],
     tristate: null,
     colorsButtons: [],
-    makeDate: today(getLocalTimeZone()),
+    makeDate: new Date(),
     glucose: null,
     toggleMark: false,
     selectValue: 'val8',
