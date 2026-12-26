@@ -1,5 +1,5 @@
 import { inject, Service, signal, WritableSignal } from '@angular/core';
-import * as lod from 'lodash';
+import * as lod from 'remeda';
 
 import { Observable, tap } from 'rxjs';
 import { HttpTopics } from '../../enums/http-topics';
@@ -24,10 +24,10 @@ export class ConfigurationService {
   }
 
   get(key: string): string {
-    return lod.get(this.params(), key);
+    return lod.prop(this.params(), key);
   }
 
   getObject(key: string): any {
-    return lod.cloneDeep(this.params()[key]);
+    return lod.clone(this.params()[key]);
   }
 }

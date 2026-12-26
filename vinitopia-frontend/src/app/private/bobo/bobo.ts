@@ -88,7 +88,7 @@ export class Bobo {
     password: '',
     country: 'br',
     color: 'val5',
-    pickListColors: ['val1'],
+    pickListColors: ['val1', 'val2'],
     generated: '',
     logo: null,
     imagesPicks: ['val1', 'val2'],

@@ -1,11 +1,11 @@
 import { Service } from '@angular/core';
-import * as _ from 'lodash';
+import * as lod from 'remeda';
 
 @Service()
 export class DropdownService {
   listToDropdownData(list: any, labelField: any, valueField: any): any[] {
     //clone list
-    var clonedList = _.cloneDeep(list);
+    var clonedList = lod.clone(list);
     if (labelField == null && valueField == null) {
       return this.selfToDropdownData(clonedList);
     }
@@ -17,8 +17,8 @@ export class DropdownService {
     let ret: any[] = [];
 
     for (let entry of clonedList) {
-      let _label = _.get(entry, labelField);
-      let _value = _.get(entry, valueField);
+      let _label = lod.prop(entry, labelField);
+      let _value = lod.prop(entry, valueField);
       ret.push({ label: _label, value: _value });
     }
 
@@ -29,7 +29,7 @@ export class DropdownService {
     let ret: any[] = [];
 
     for (let entry of list) {
-      let _label = _.get(entry, labelField);
+      let _label = lod.prop(entry, labelField);
       let _value = entry;
       ret.push({ label: _label, value: _value });
     }

@@ -1,5 +1,5 @@
 import { inject, Injectable, Service } from '@angular/core';
-import * as lod from 'lodash';
+import * as lod from 'remeda';
 import { ConfigurationService } from '../configuration/configuration-service';
 import { HttpTopics } from '../../enums/http-topics';
 import { DropdownService } from './dropdown-service';

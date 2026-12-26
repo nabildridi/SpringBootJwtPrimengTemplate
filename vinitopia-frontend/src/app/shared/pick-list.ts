@@ -1,6 +1,6 @@
 import { Component, input, model, OnInit, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import * as lod from 'lodash';
+import * as lod from 'remeda';
 import {
   type ForDragDropEvent,
   ForDragHandle,
@@ -100,11 +100,19 @@ export class DaisyPickList implements FormValueControl<string[] | null>, OnInit 
     if (this.value() != null && this.value()!.length > 0) {
       for (let selected of this.value()!) {
         //find item in source
-        let itemsToMove = lod.remove(this.sourceList(), function (o) {
+        let itemToMove = lod.find(this.sourceList(), function (o) {
           return o.value === selected;
         });
-        if (itemsToMove != null && itemsToMove.length > 0) {
-          this.targetList.update((list) => [...list, itemsToMove[0]]);
+        if (itemToMove != null) {
+          this.targetList.update((list) => [...list, itemToMove]);
+
+          let itemsToStay = lod.filter(this.sourceList(), function (o) {
+            return o.value !== selected;
+          });
+
+          if (itemsToStay != null && itemsToStay.length > 0) {
+            this.sourceList.set(itemsToStay);
+          }
         }
       }
     }

@@ -9,21 +9,16 @@ import {
 import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
 import { FormsModule } from '@angular/forms';
-import {
-  ForHoverCard,
-  ForHoverCardArrow,
-  ForHoverCardContent,
-  ForHoverCardTrigger,
-} from 'forty-cdk/hover-card';
+import { Overlay, OverlayModule } from '@angular/cdk/overlay';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [FormsModule, ForHoverCard, ForHoverCardTrigger, ForHoverCardContent, ForHoverCardArrow],
+  imports: [FormsModule, OverlayModule],
   selector: 'n-password-generator',
   template: `
-    <span forHoverCard #card="forHoverCard" side="top">
-      <div forHoverCardTrigger class="relative w-full">
+    <span>
+      <div class="relative w-full">
         <span class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
           <i class="bx bx-key"></i>
         </span>
@@ -35,9 +30,14 @@ import {
           [ariaInvalid]="invalid()"
           [id]="inputId"
           placeholder=" "
+          autocomplete="new-password"
+          aria-autocomplete="none"
           class="peer block w-full appearance-none rounded-md border border-base-200 bg-white  dark:bg-base-300
              px-3 ps-11 pe-11 pb-2.5 pt-6 text-sm 
              focus:border-primary focus:outline-none focus:ring-0 hover:border-primary"
+          (click)="isOpen.update((isOpen) => !isOpen)"
+          cdkOverlayOrigin
+          #origin="cdkOverlayOrigin"
         />
 
         <label
@@ -64,8 +64,24 @@ import {
         </span>
       </div>
 
-      @if (card.open()) {
-        <div forHoverCardContent class="card w-96 border-2 border-accent bg-base-100 shadow-sm">
+      <!-- dropdown -->
+      <ng-template
+        cdkConnectedOverlay
+        [cdkConnectedOverlayOrigin]="origin"
+        [cdkConnectedOverlayOpen]="isOpen()"
+        (detach)="isOpen.set(false)"
+        [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
+        (overlayOutsideClick)="isOpen.set(false)"
+        [cdkConnectedOverlayPositions]="[
+          {
+            originX: 'center',
+            originY: 'top',
+            overlayX: 'center',
+            overlayY: 'bottom',
+          },
+        ]"
+      >
+        <div class="card w-96 border-2 border-accent bg-base-100 shadow-sm">
           <div class="card-body">
             <h2 class="card-title">Générer</h2>
             <div class="indicator w-full">
@@ -83,35 +99,9 @@ import {
               </div>
             </div>
           </div>
-          <span forHoverCardArrow class="hovercard-arrow"></span>
         </div>
-      }
+      </ng-template>
     </span>
-  `,
-  styles: `
-    .hovercard-arrow {
-      width: 11px;
-      height: 11px;
-      border-top: 1px solid var(--color-accent);
-      border-left: 1px solid var(--color-accent);
-      --for-floating-arrow-offset: -6px;
-    }
-
-    .hovercard-arrow[data-side='bottom'] {
-      transform: rotate(45deg);
-    }
-
-    .hovercard-arrow[data-side='top'] {
-      transform: rotate(225deg);
-    }
-
-    .hovercard-arrow[data-side='left'] {
-      transform: rotate(135deg);
-    }
-
-    .hovercard-arrow[data-side='right'] {
-      transform: rotate(-45deg);
-    }
   `,
 })
 export class DaisyPasswordGenerator implements FormValueControl<string | null> {
@@ -124,6 +114,13 @@ export class DaisyPasswordGenerator implements FormValueControl<string | null> {
   passwordLength: number = 8;
 
   inputId: string = uniqueString();
+
+  isOpen = signal(false);
+  scrollStrategy;
+
+  constructor(private overlay: Overlay) {
+    this.scrollStrategy = this.overlay.scrollStrategies.close();
+  }
 
   toggle() {
     this.show.update((value) => !value);

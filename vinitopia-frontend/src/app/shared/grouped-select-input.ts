@@ -1,18 +1,16 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   input,
   model,
   OnInit,
   signal,
-  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 
 import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
-import * as lod from 'lodash';
+import * as lod from 'remeda';
 import { Overlay, OverlayModule } from '@angular/cdk/overlay';
 import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
 import { ListsService } from '../services/utils/lists-service';
@@ -151,7 +149,7 @@ export class DaisyGroupedSelect implements FormValueControl<string | null>, OnIn
 
     if (this.value() != null) {
       for (let group of this.sourceList()) {
-        let itemsToFind = lod.find(group.items, { value: this.value() });
+        let itemsToFind = lod.find(group.items, (n) => n.value === this.value());
         if (itemsToFind != null) {
           this.selectedItem.set(itemsToFind);
           break;
@@ -183,7 +181,7 @@ export class DaisyGroupedSelect implements FormValueControl<string | null>, OnIn
   }
 
   filterList(toSearch: string) {
-    let source = lod.cloneDeep(this.sourceList());
+    let source = lod.clone(this.sourceList());
     let resultArray: any[] = [];
     for (let group of source) {
       let result = lod.filter(group.items, function (o) {
@@ -196,11 +194,11 @@ export class DaisyGroupedSelect implements FormValueControl<string | null>, OnIn
       }
     }
 
-    this.displayList.set(lod.cloneDeep(resultArray));
+    this.displayList.set(lod.clone(resultArray));
   }
 
   resetSearch() {
-    this.displayList.set(lod.cloneDeep(this.sourceList()));
+    this.displayList.set(lod.clone(this.sourceList()));
     this.filter = null;
   }
 
