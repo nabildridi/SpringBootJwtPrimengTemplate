@@ -40,7 +40,7 @@
       <n-select-input
         [formField]="pageForm.selectValue"
         label="Single select"
-        [sourceList]="colorsList"
+        [items]="colorsList"
         icon="scan"
       ></n-select-input>
     </div>
@@ -84,7 +84,7 @@
 
   <div>
     <n-multi-button-selector
-      [listItems]="colorsList"
+      [items]="colorsList"
       [formField]="pageForm.colorsButtons"
       label="Choisir plusieurs Couleurs"
     ></n-multi-button-selector>

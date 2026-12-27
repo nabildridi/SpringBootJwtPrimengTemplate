@@ -19,7 +19,7 @@
     "@angular/router": "^22.3.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "forty-cdk": "0.46.0",
+    "forty-cdk": "0.47.0",
     "@angular/cdk": "^22.3.0",
     "daisyui": "5.8.3",
     "remeda": "2.62.4",

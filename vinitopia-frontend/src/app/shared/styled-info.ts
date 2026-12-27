@@ -4,7 +4,9 @@ import { Component, input } from '@angular/core';
   selector: 'daisy-styled-info',
   imports: [],
   template: `
-    <div role="alert" class="alert alert-success">
+    <div
+      class="alert alert-success shadow-md ring-1 ring-gray-900/5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
+    >
       @if (icon()) {
         <i [class]="'flag flag-xs flag-country-' + icon()"></i>
       }
