@@ -5,7 +5,7 @@ import { LayoutService } from '../../services/layout/layout.service';
 import { ConfirmData, ConfirmService } from '../../services/confirm/confirm-service';
 import { DaisySwap } from '../../shared/swap';
 import { DaisyRadial } from '../../shared/radial-progress';
-import { JtToastService } from '../../shared/toast/jt-toast.service';
+import { ToastService } from '../../services/toast/toast.service';
 
 @Component({
   imports: [RouterLink, AppLogoText, DaisySwap],
@@ -17,7 +17,7 @@ export class Landing {
   constructor(
     public layoutService: LayoutService,
     private confirmService: ConfirmService,
-    private jtToastService: JtToastService,
+    private toastService: ToastService,
   ) {}
 
   toggleDarkMode() {
@@ -25,6 +25,6 @@ export class Landing {
   }
 
   openDialog() {
-    this.jtToastService.error('all ok' + Date.now(), 'nonon');
+    this.toastService.showSuccess('all ok' + Date.now());
   }
 }

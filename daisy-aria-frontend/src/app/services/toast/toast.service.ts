@@ -1,43 +1,70 @@
-import { DestroyRef, inject, Injectable, TemplateRef } from '@angular/core';
-import { ForToastManager, ForToastTemplateContext, type ForToastRef } from 'forty-cdk/toast';
+import {
+  ApplicationRef,
+  createComponent,
+  EnvironmentInjector,
+  inject,
+  PLATFORM_ID,
+  Service,
+  signal,
+} from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { JtToasterComponent } from '../../shared/jt-toaster.component';
 
-@Injectable({
-  providedIn: 'root',
-})
+export type JtToastKind = 'success' | 'info' | 'error';
+
+export interface JtToast {
+  id: number;
+  kind: JtToastKind;
+  message: string;
+  title: string;
+}
+
+@Service()
 export class ToastService {
-  toastTpl!: TemplateRef<ForToastTemplateContext<any>>;
+  private readonly appRef = inject(ApplicationRef);
+  private readonly injector = inject(EnvironmentInjector);
+  private readonly document = inject(DOCUMENT);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private nextId = 1;
+  private mounted = false;
 
-  private duration: number = 10000;
+  /** Toasts on screen, oldest first (the toaster reads it). */
+  readonly toasts = signal<JtToast[]>([]);
+  /** At most this many at once; the oldest goes first. */
+  max = 3;
 
-  readonly #opened = new Set<ForToastRef>();
-
-  constructor(private forToastManager: ForToastManager) {
-    inject(DestroyRef).onDestroy(() => {
-      for (const ref of this.#opened) {
-        ref.dismiss();
-      }
-    });
+  showSuccess(message: string) {
+    return this.show('success', 'Succès', message, 10000);
   }
 
-  public setToastTeample(tpl: TemplateRef<ForToastTemplateContext<any>>) {
-    this.toastTpl = tpl;
+  showInfo(message: string) {
+    return this.show('info', 'Info', message, 10000);
   }
 
-  public showSuccess(message: any) {
-    this.showMesssageFromTemplate('success', 'Succès', message);
+  showError(message: string) {
+    return this.show('error', 'Erreur', message, 10000);
   }
 
-  public showError(message: any) {
-    this.showMesssageFromTemplate('error', 'Erreur', message);
+  show(kind: JtToastKind, title: string, message: string, duration: number) {
+    const id = this.nextId++;
+    this.toasts.update((list) => [...list, { id, kind, message, title }].slice(-this.max));
+    this.mount();
+    if (duration > 0 && this.browser) {
+      setTimeout(() => this.dismiss(id), duration);
+    }
   }
 
-  protected showMesssageFromTemplate(variant: string, title: string, message: string) {
-    //'info' | 'success' | 'warning' | 'error'
-    let dataToSend: any = { title: title, message: message, variant: variant };
-    this.forToastManager.show({
-      template: this.toastTpl,
-      data: dataToSend,
-      duration: this.duration,
-    });
+  dismiss(id: number): void {
+    this.toasts.update((list) => list.filter((toast) => toast.id !== id));
+  }
+
+  private mount(): void {
+    if (this.mounted || !this.browser) {
+      return;
+    }
+    this.mounted = true;
+    const ref = createComponent(JtToasterComponent, { environmentInjector: this.injector });
+    this.appRef.attachView(ref.hostView);
+    this.document.body.appendChild(ref.location.nativeElement);
   }
 }
