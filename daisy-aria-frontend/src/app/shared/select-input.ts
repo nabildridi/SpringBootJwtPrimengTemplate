@@ -1,21 +1,19 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   input,
   model,
   OnInit,
   signal,
-  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 
 import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
-import * as lod from 'lodash';
+import * as lod from 'remeda';
 import { Overlay, OverlayModule } from '@angular/cdk/overlay';
 import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
-import { ListsService } from '../services/configuration/lists-service';
+import { ListsService } from '../services/utils/lists-service';
 import { Observable } from 'rxjs';
 import { DropdownService } from '../services/utils/dropdown-service';
 
@@ -153,7 +151,7 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
           this.sourceList.set(resList);
 
           if (this.value() != null) {
-            let itemsToFind = lod.find(this.sourceList(), { value: this.value() });
+            let itemsToFind = lod.find(this.sourceList(), (n) => n.value === this.value());
             this.selectedItem.set(itemsToFind);
           }
           this.displayList.set(this.sourceList());
@@ -163,7 +161,7 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
     }
 
     if (this.value() != null) {
-      let itemsToFind = lod.find(this.sourceList(), { value: this.value() });
+      let itemsToFind = lod.find(this.sourceList(), (n) => n.value === this.value());
       this.selectedItem.set(itemsToFind);
     }
     this.displayList.set(this.sourceList());

@@ -1,12 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   input,
   model,
   OnInit,
   signal,
-  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 
@@ -15,7 +13,7 @@ import { environment } from '../../environments/environment';
 import uniqueString from '../services/utils/unique-string';
 import { CountriesService } from '../services/countries/countries-service';
 
-import * as lod from 'lodash';
+import * as lod from 'remeda';
 import { Overlay, OverlayModule } from '@angular/cdk/overlay';
 import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
 

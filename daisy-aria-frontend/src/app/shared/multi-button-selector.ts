@@ -2,7 +2,7 @@ import { Component, input, model, OnInit, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { FormsModule } from '@angular/forms';
 import uniqueString from '../services/utils/unique-string';
-import { ListsService } from '../services/configuration/lists-service';
+import { ListsService } from '../services/utils/lists-service';
 
 @Component({
   selector: 'n-multi-button-selector',

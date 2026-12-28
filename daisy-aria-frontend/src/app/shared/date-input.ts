@@ -1,123 +1,83 @@
-import { ChangeDetectionStrategy, Component, input, model, ViewEncapsulation } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  input,
+  model,
+  signal,
+  ViewChild,
+  viewChild,
+  ViewEncapsulation,
+} from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
-import { type CalendarDate } from '@internationalized/date';
-import {
-  ForCalendar,
-  ForCalendarCell,
-  ForCalendarGrid,
-  ForCalendarGridHeader,
-  ForCalendarHeading,
-  ForCalendarNextButton,
-  ForCalendarPrevButton,
-} from 'forty-cdk/calendar';
-import {
-  ForDatePicker,
-  ForDatePickerContent,
-  ForDatePickerTrigger,
-  ForDatePickerValue,
-} from 'forty-cdk/date-picker';
-import { provideInternationalizedDateAdapter } from 'forty-cdk/internationalized-date';
+import { Calendar, Options } from 'vanilla-calendar-pro';
+import { Overlay, OverlayModule } from '@angular/cdk/overlay';
+import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
+import { CommonModule, DatePipe } from '@angular/common';
 
 @Component({
   selector: 'n-date',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [
-    ForDatePicker,
-    ForDatePickerTrigger,
-    ForDatePickerValue,
-    ForDatePickerContent,
-    ForCalendar,
-    ForCalendarHeading,
-    ForCalendarPrevButton,
-    ForCalendarNextButton,
-    ForCalendarGrid,
-    ForCalendarGridHeader,
-    ForCalendarCell,
-  ],
-  providers: [...provideInternationalizedDateAdapter()],
+  imports: [OverlayModule, ResizedDirective, CommonModule],
   template: `
-    <div forDatePicker #picker="forDatePicker" (valueChange)="OnPick($event)" [value]="value()">
-      <div forDatePickerTrigger class="relative w-full">
-        <span class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
-          <i [class]="'bx bx-' + icon()"></i>
-        </span>
-
-        <span
-          forDatePickerValue
-          [id]="inputId"
-          [ariaInvalid]="invalid()"
-          class="peer block h-14 w-full appearance-none rounded-md border border-base-200 bg-base-100
-             px-3 ps-11 pe-11 pb-2.5 pt-6 text-sm 
-             focus:border-primary focus:outline-none focus:ring-0 hover:border-primary
-             "
-        >
-        </span>
-
-        <label
-          [for]="inputId"
-          class="pointer-events-none absolute start-11 top-4 origin-[0] -translate-y-3 scale-75 transform text-sm 
-             duration-200
-             peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100
-             peer-focus:-translate-y-3 peer-focus:scale-75 text-dark dark:text-white"
-          [class.requ]="required()"
-          >{{ label() }}
-        </label>
-
-        <span class="cursor-pointer  absolute inset-y-0 end-0 flex items-center pe-3.5 space-x-2">
-          @if (value() != null) {
-            <i class="bx bx-x cursor-pointer" (click)="clear()"></i>
-          }
-          <i class="date-picker-chevron bx bx-chevron-down"></i>
-        </span>
-      </div>
-
-      @if (picker.open()) {
-        <div forDatePickerContent class="date-picker-popover" animate.enter="date-picker-pop-in">
-          <div forCalendar class="date-picker-cal" [value]="value()">
-            <header class="date-picker-head">
-              <button forCalendarPrevButton class="date-picker-nav" [ariaLabel]="'Previous month'">
-                <i class="bx bx-chevron-left"></i>
-              </button>
-              <h2 forCalendarHeading #heading="forCalendarHeading" class="date-picker-title">
-                {{ heading.label() }}
-              </h2>
-              <button forCalendarNextButton class="date-picker-nav" [ariaLabel]="'Next month'">
-                <i class="bx bx-chevron-right"></i>
-              </button>
-            </header>
-
-            <table forCalendarGrid #grid="forCalendarGrid" class="date-picker-grid">
-              <thead forCalendarGridHeader>
-                <tr>
-                  @for (day of grid.weekDays(); track day.key) {
-                    <th scope="col" class="date-picker-weekday" [attr.aria-label]="day.long">
-                      {{ day.narrow }}
-                    </th>
-                  }
-                </tr>
-              </thead>
-              <tbody>
-                @for (week of grid.weeks(); track week.key) {
-                  <tr>
-                    @for (cell of week.days; track cell.key) {
-                      <td forCalendarCell class="date-picker-cell" [date]="cell.date">
-                        {{ cell.label }}
-                      </td>
-                    }
-                  </tr>
-                }
-              </tbody>
-            </table>
+    <div class="w-full" (resized)="onResized($event)">
+      <button
+        type="button"
+        class="w-full h-14 group relative rounded-md border border-base-200
+             bg-white dark:bg-base-300
+             pr-2 pl-2 
+             focus:border-primary hover:border-primary"
+        (click)="isOpen.update((isOpen) => !isOpen)"
+        cdkOverlayOrigin
+        #origin="cdkOverlayOrigin"
+        [ariaInvalid]="invalid()"
+      >
+        <div class="relative z-10 flex items-center gap-2">
+          <div class="p-1">
+            <i [class]="'bx bx-' + icon()"></i>
+          </div>
+          <div class="flex-1 text-left">
+            <p class="text-xs text-dark dark:text-white" [class.requ]="required()">{{ label() }}</p>
+            <p class="text-lg">
+              @if (value() != null) {
+                {{ value() | date: 'longDate' }}
+              }
+            </p>
+          </div>
+          <div class="space-x-2">
+            @if (value() != null) {
+              <i class="bx bx-x cursor-pointer" (click)="clear()"></i>
+            }
+            <i [class]="isOpen() ? 'bx bx-chevron-up' : 'bx bx-chevron-down'"></i>
           </div>
         </div>
-      }
+      </button>
+
+      <!-- dropdown -->
+      <ng-template
+        cdkConnectedOverlay
+        [cdkConnectedOverlayOrigin]="origin"
+        [cdkConnectedOverlayOpen]="isOpen()"
+        (detach)="isOpen.set(false)"
+        [cdkConnectedOverlayScrollStrategy]="scrollStrategy"
+        (overlayOutsideClick)="isOpen.set(false)"
+      >
+        <div
+          class="flex flex-col bg-base-100 rounded-box max-h-52 overflow-auto p-2 
+        shadow-sm"
+          [style.width]="overlayWidth() + 'px'"
+        >
+          <div #calendarEl></div>
+        </div>
+      </ng-template>
     </div>
   `,
 })
-export class DaisyDateInput implements FormValueControl<CalendarDate | null> {
-  value = model<CalendarDate | null>(null);
+export class DaisyDateInput implements FormValueControl<Date | null>, AfterViewInit {
+  value = model<Date | null>(null);
   label = input<string>('');
   invalid = input<boolean>(false);
   required = input<boolean>(false);
@@ -126,11 +86,40 @@ export class DaisyDateInput implements FormValueControl<CalendarDate | null> {
 
   inputId: string = uniqueString();
 
+  isOpen = signal(false);
+  overlayWidth = signal<number>(0);
+
+  scrollStrategy;
+
+  calendar!: Calendar;
+
+  @ViewChild('calendarEl') set calendarEl(ref: ElementRef<HTMLElement> | undefined) {
+    if (ref) {
+      this.calendar = new Calendar(ref.nativeElement, {
+        type: 'default',
+        onClickDate: (self) => this.OnPick(self.context.selectedDates),
+      });
+      this.calendar.init();
+    }
+  }
+
+  constructor(private overlay: Overlay) {
+    this.scrollStrategy = this.overlay.scrollStrategies.close();
+  }
+
+  ngAfterViewInit(): void {}
+
+  OnPick(dates: string[]) {
+    this.value.set(new Date(dates[0]));
+    this.isOpen.set(false);
+  }
+
   clear() {
     this.value.set(null);
   }
 
-  OnPick(event: CalendarDate) {
-    this.value.set(event);
+  onResized(event: ResizedEvent): void {
+    const { width, height } = event.newRect;
+    this.overlayWidth.set(width);
   }
 }

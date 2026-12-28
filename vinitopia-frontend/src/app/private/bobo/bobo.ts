@@ -95,7 +95,7 @@ export class Bobo {
     tristate: null,
     colorsButtons: [],
     makeDate: new Date(),
-    glucose: null,
+    glucose: 4,
     toggleMark: false,
     selectValue: 'val8',
     description: null,
