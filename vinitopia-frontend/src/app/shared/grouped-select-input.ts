@@ -12,8 +12,9 @@ import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
 import * as lod from 'remeda';
 import { Overlay, OverlayModule } from '@angular/cdk/overlay';
-import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
 import { ListsService } from '../services/utils/lists-service';
+import { ResizedDirective } from '../directives/resized.directive';
+import { ResizedEvent } from '../directives/resized.event';
 
 @Component({
   selector: 'n-grouped-select',

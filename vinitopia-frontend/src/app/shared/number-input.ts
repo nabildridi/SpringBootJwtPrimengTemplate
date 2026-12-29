@@ -4,7 +4,6 @@ import {
   ElementRef,
   input,
   model,
-  OnInit,
   viewChild,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';

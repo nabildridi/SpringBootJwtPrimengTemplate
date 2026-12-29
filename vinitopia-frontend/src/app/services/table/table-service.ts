@@ -67,4 +67,9 @@ export class TableService {
     }
     return request;
   }
+
+  public getPagination(request: TableRequest, pageSize: number, currentPage: number) {
+    request.first = (currentPage - 1) * pageSize;
+    return request;
+  }
 }

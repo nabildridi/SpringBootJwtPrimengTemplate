@@ -194,7 +194,7 @@ export class DaisyTable implements OnInit {
   totalRows = input.required<number>();
   columns = input.required<ColumnData[]>();
   actions = input<ActionsData[]>([]);
-  onUpdate = output<any>();
+  onUpdate = output<TableRequest>();
   onAction = output<any>();
 
   //totalPages = signal<number>(0);

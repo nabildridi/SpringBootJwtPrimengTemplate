@@ -10,10 +10,8 @@
 @import '../public/css/toast-aria.css';
 @import '../public/css/loader-aria.css';
 @import '../public/css/overlay-prebuilt.css';
-@import '../public/css/date-picker-aria.css';
 @import '../public/css/tabler-flags.min.css';
 @import '../public/css/editor.css';
-@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
