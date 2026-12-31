@@ -21,8 +21,6 @@ import { DaisyNumberInput } from '../../shared/number-input';
 import { DaisyCollapse } from '../../shared/styled-collapse';
 import { HttpTopics } from '../../enums/http-topics';
 import { AppHttpService } from '../../services/http/app-http.service';
-import { CalendarDate } from '@internationalized/date';
-import { today, getLocalTimeZone } from '@internationalized/date';
 import { DaisyToggleInput } from '../../shared/toggle-input';
 import { DaisySelectInput } from '../../shared/select-input';
 import { DialogService } from '../../services/dialog/dialog.service';
@@ -40,7 +38,7 @@ interface pageData {
   imagesPicks: string[] | null;
   tristate: boolean | null;
   colorsButtons: string[];
-  makeDate: CalendarDate | null;
+  makeDate: Date | null;
   glucose: number | null;
   toggleMark: boolean;
   selectValue: string | null;
@@ -95,7 +93,7 @@ export class Bobo {
     imagesPicks: ['val1', 'val2'],
     tristate: null,
     colorsButtons: [],
-    makeDate: today(getLocalTimeZone()),
+    makeDate: new Date(),
     glucose: null,
     toggleMark: false,
     selectValue: 'val8',

@@ -12,8 +12,8 @@ import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
 import * as lod from 'remeda';
 import { Overlay, OverlayModule } from '@angular/cdk/overlay';
-import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
-import { ListsService } from '../services/utils/lists-service';
+import { ResizedDirective } from '../directives/resized.directive';
+import { ResizedEvent } from '../directives/resized.event';
 import { Observable } from 'rxjs';
 import { DropdownService } from '../services/utils/dropdown-service';
 
@@ -129,7 +129,6 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
   scrollStrategy;
 
   constructor(
-    private listsService: ListsService,
     private dropDownService: DropdownService,
     private overlay: Overlay,
   ) {
@@ -137,9 +136,6 @@ export class DaisySelectInput implements FormValueControl<string | null>, OnInit
   }
 
   ngOnInit(): void {
-    if (this.listId() != null) {
-      this.sourceList.set(this.listsService.getList(this.listId()!));
-    }
     if (this.items() != null) {
       this.sourceList.set(this.items()!);
     }

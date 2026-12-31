@@ -1,8 +1,6 @@
-import { Injectable, signal, WritableSignal } from '@angular/core';
+import { Injectable, Service, signal, WritableSignal } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class SignalsService {
   public pendingRequests: WritableSignal<number> = signal<number>(0);
   public serverDown: WritableSignal<boolean> = signal<boolean>(false);

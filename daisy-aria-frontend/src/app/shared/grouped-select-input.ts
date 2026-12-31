@@ -12,8 +12,8 @@ import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
 import * as lod from 'remeda';
 import { Overlay, OverlayModule } from '@angular/cdk/overlay';
-import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
-import { ListsService } from '../services/utils/lists-service';
+import { ResizedDirective } from '../directives/resized.directive';
+import { ResizedEvent } from '../directives/resized.event';
 
 @Component({
   selector: 'n-grouped-select',
@@ -132,17 +132,11 @@ export class DaisyGroupedSelect implements FormValueControl<string | null>, OnIn
 
   scrollStrategy;
 
-  constructor(
-    private listsService: ListsService,
-    private overlay: Overlay,
-  ) {
+  constructor(private overlay: Overlay) {
     this.scrollStrategy = this.overlay.scrollStrategies.close();
   }
 
   ngOnInit(): void {
-    if (this.listId() != null) {
-      this.sourceList.set(this.listsService.getList(this.listId()!));
-    }
     if (this.items() != null) {
       this.sourceList.set(this.items());
     }

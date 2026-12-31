@@ -14,7 +14,8 @@ import { FormValueControl } from '@angular/forms/signals';
 import uniqueString from '../services/utils/unique-string';
 import { Calendar, Options } from 'vanilla-calendar-pro';
 import { Overlay, OverlayModule } from '@angular/cdk/overlay';
-import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
+import { ResizedDirective } from '../directives/resized.directive';
+import { ResizedEvent } from '../directives/resized.event';
 import { CommonModule, DatePipe } from '@angular/common';
 
 @Component({

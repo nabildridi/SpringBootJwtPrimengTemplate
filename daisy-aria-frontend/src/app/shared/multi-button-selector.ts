@@ -2,7 +2,6 @@ import { Component, input, model, OnInit, signal } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { FormsModule } from '@angular/forms';
 import uniqueString from '../services/utils/unique-string';
-import { ListsService } from '../services/utils/lists-service';
 
 @Component({
   selector: 'n-multi-button-selector',
@@ -48,12 +47,7 @@ export class DaisyMultiButtonSelector implements FormValueControl<string[] | nul
   sourceList = signal<any[]>([]);
   inputName: string = uniqueString();
 
-  constructor(private listsService: ListsService) {}
-
   ngOnInit(): void {
-    if (this.listId() != null) {
-      this.sourceList.set(this.listsService.getList(this.listId()!));
-    }
     if (this.items() != null) {
       this.sourceList.set(this.items()!);
     }

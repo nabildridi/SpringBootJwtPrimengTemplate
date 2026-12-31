@@ -15,7 +15,8 @@ import { CountriesService } from '../services/countries/countries-service';
 
 import * as lod from 'remeda';
 import { Overlay, OverlayModule } from '@angular/cdk/overlay';
-import { ResizedDirective, ResizedEvent } from 'angular-resize-event-package';
+import { ResizedDirective } from '../directives/resized.directive';
+import { ResizedEvent } from '../directives/resized.event';
 
 @Component({
   selector: 'n-country-select-input',

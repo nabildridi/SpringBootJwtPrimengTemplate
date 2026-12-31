@@ -1,13 +1,11 @@
 import { Service } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import * as lod from 'lodash';
+import * as lod from 'remeda';
 
 @Service()
 export class CountriesService {
   public getCountryName(code: string): string {
-    let found = lod.find(environment.countries, {
-      value: code,
-    });
+    let found = lod.find(environment.countries, (n) => n.value === code);
     if (found) {
       return found.label;
     } else {
@@ -16,9 +14,7 @@ export class CountriesService {
   }
 
   public getCountryObject(code: string): any {
-    let found = lod.find(environment.countries, {
-      value: code,
-    });
+    let found = lod.find(environment.countries, (n) => n.value === code);
     if (found) {
       return found;
     } else {
